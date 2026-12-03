@@ -293,6 +293,50 @@ html.qs-sp #qsSplash{display:flex}
 .sgb>.card{box-shadow:none;border-radius:14px;background:var(--bg)}
 .sgb>.card input:not([type=checkbox]),.sgb>.card select,.sgb>.card textarea{background:var(--surface)}
 .sg:not(:has(.card:not([hidden]))){display:none}
+
+/* ===== v8: ترتيب موحّد لكل الشاشات (تنسيق فقط، لا يغيّر أي ميزة) ===== */
+.wrap{display:flex;flex-direction:column;gap:14px}
+.top-bar{position:sticky;top:6px;z-index:40;display:flex;flex-direction:row;align-items:center;gap:10px;padding:10px 14px;border-radius:18px}
+.top-bar>div:first-child{flex:1;min-width:0}
+.top-bar h1{font-size:1.2rem;margin:0;line-height:1.25}
+.top-bar h1::before{width:34px;height:34px;border-radius:11px}
+.top-bar>div:first-child>.sub:first-of-type{display:none}
+.top-bar .sub{font-size:.76rem;line-height:1.35}
+.top-bar .sub:empty{display:none}
+.top-bar #installApp{flex:none;padding:6px 10px;min-height:36px;font-size:.78rem;max-width:104px;white-space:normal;line-height:1.2}
+.top-bar #bellBtn{flex:none;min-height:36px;padding:6px 10px}
+.top-bar::after{opacity:.55}
+.tabpanel{gap:14px}
+.card{padding:16px}
+.card>.head{padding-bottom:10px;margin-bottom:12px;border-bottom:1px dashed var(--line)}
+.head h2{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:0}
+.head h2::before{content:"";flex:none;width:4px;height:1.1em;border-radius:4px;background:linear-gradient(180deg,var(--gold),var(--accent))}
+.head .sub{font-size:.8rem;background:var(--accent-soft);border-radius:999px;padding:2px 10px;color:var(--walnut2)}
+.head .sub:empty{display:none}
+h3{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--walnut2);margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+h3:first-child,.head+h3,.head+p+h3{border-top:0;padding-top:0;margin-top:4px}
+:root[data-theme="dark"] h3{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h3{color:var(--gold)}}
+.tip{background:color-mix(in srgb,var(--gold) 9%,transparent);border-inline-start:3px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:8px;padding:8px 10px;line-height:1.55}
+.grid{gap:12px 10px}
+label{gap:5px;font-size:.82rem}
+.card .actions,.actions{display:flex;flex-wrap:wrap;gap:8px}
+.card .actions>button{flex:1 1 auto}
+.line{padding:10px 2px}
+.line:last-child{border-bottom:0}
+.kv{padding:9px 2px}
+.tiles{gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;min-height:78px;justify-content:center}
+.tile .k{font-weight:700}
+.tablewrap{border:1px solid var(--line)}
+th,td{padding:8px 10px;white-space:nowrap}
+details.sg{border-radius:18px;overflow:hidden}
+details.sg>summary{padding:12px 14px}
+.tabs{padding:5px}
+.tabs button{font-size:.72rem;min-height:52px}
+.tabs button[aria-selected="true"] .ic{filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.mgr-only[hidden]{display:none!important}
+@media (max-width:420px){.top-bar h1{font-size:1.1rem}.card{padding:14px}.tile .v{font-size:1.25rem}}
 </style>
 </head>
 <body>
@@ -580,6 +624,11 @@ html.qs-sp #qsSplash{display:flex}
   </div>
 
   <div class="tabpanel" id="tab-debts" hidden>
+    <section class="card mgr-only" id="outCard" aria-label="الصادر" hidden>
+      <div class="head"><h2>⬆️ الصادر: علينا للآخرين</h2><span id="ocCount" class="sub"></span></div>
+      <div id="ocTot" class="kv big"></div>
+      <div id="ocList"></div>
+    </section>
     <section class="card" id="custList" aria-label="الزبائن">
       <div class="head"><h2>👥 الزبائن</h2><span id="custCount" class="sub"></span></div>
       <div class="row">
@@ -725,6 +774,41 @@ html.qs-sp #qsSplash{display:flex}
           <button id="shamDel" class="danger" type="button">حذف الباركود</button>
         </div>
       </section>
+    </div>
+  </details>
+  <details class="sg" data-g="prev">
+    <summary><span class="sgi">📒</span><span class="sgt"><b>الحسابات السابقة</b><small>أرصدة وديون الزبائن قبل استخدام البرنامج</small></span></summary>
+    <div class="sgb">
+    <section class="card mgr-only" id="prevCard" aria-label="الحسابات السابقة">
+      <div class="head"><h2>📒 إضافة حسابات سابقة (ديون قديمة)</h2></div>
+      <p class="tip"><b>وارد</b> = ديون لك على زبائن، أو مبيعات/دخل أيام قديمة. <b>صادر</b> = ما عليك لمورّدين أو رصيد زبائن عندك، أو مصاريف أيام قديمة. تُحفظ منفصلة ولا تدخل بالمبيعات ولا الأرباح ولا المخزون ولا ديون الزبائن. للديون التي على زبائنك من قبل البرنامج. تُسجَّل كدين على الزبون وتظهر في «الزبائن» وتُسدَّد بالطريقة المعتادة، ولا تدخل في مبيعات اليوم ولا الأرباح ولا المخزون.</p>
+      <div class="grid" style="margin-top:10px">
+        <label class="full">نوع الحساب<select id="pvDir"><option value="in">⬇️ وارد: دين لنا على زبون</option><option value="outS">⬆️ صادر: علينا لمورّد / تاجر</option><option value="outC">⬆️ صادر: علينا لزبون (رصيد له عندنا)</option><option value="inS">⬇️ وارد: مبيعات / دخل يومي قديم (سجل)</option><option value="outE">⬆️ صادر: مصروف / مشتريات قديمة (سجل)</option></select></label>
+        <label class="full"><span id="pvNameLb">اسم الزبون</span><input id="pvName" list="custNames" autocomplete="off" placeholder="اسم الزبون"></label>
+        <label>المبلغ المستحق ($)<input id="pvAmt" class="num" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+        <label>تاريخ الدين (اختياري)<input id="pvDate" type="date"></label>
+        <label class="full">ملاحظة (اختياري)<input id="pvNote" autocomplete="off" placeholder="مثال: دين سابق من الموسم الماضي"></label>
+      </div>
+      <button class="primary" id="pvAdd" type="button">＋ إضافة حساب سابق</button>
+      <h3>📋 إضافة عدة حسابات دفعة واحدة</h3>
+      <label class="full">نوع الدفعة<select id="pvBulkDir"><option value="in">⬇️ وارد: ديون لنا على زبائن</option><option value="outS">⬆️ صادر: علينا لموردين</option><option value="outC">⬆️ صادر: علينا لزبائن (رصيد لهم)</option><option value="inS">⬇️ وارد: مبيعات / دخل يومي قديم (سجل)</option><option value="outE">⬆️ صادر: مصروف / مشتريات قديمة (سجل)</option></select></label>
+      <p class="tip" id="pvBulkHint">للمبيعات والمصروفات القديمة اكتب كل سطر: التاريخ ثم المبلغ ثم بيان اختياري، مثال: <span dir="ltr">2026-11-02 350 مبيعات اليوم</span></p>
+      <p class="tip">اكتب كل زبون في سطر: الاسم ثم المبلغ، مثال: <span dir="ltr">أبو أحمد 150</span></p>
+      <textarea id="pvBulk" rows="5" placeholder="أبو أحمد 150&#10;محمد الحلبي 80.5" style="direction:rtl;text-align:right"></textarea>
+      <button id="pvBulkAdd" type="button" class="small" style="margin-top:6px">إضافة الدفعة</button>
+      <p class="msg" id="pvMsg" role="status"></p>
+      <h3>⬇️ الوارد: ديون لنا على الزبائن <span class="sub" id="pvCount"></span></h3>
+      <div id="pvTot" class="kv big" hidden></div>
+      <div id="pvList"></div>
+      <h3>⬆️ الصادر: علينا للآخرين <span class="sub" id="poCount"></span></h3>
+      <div id="poTot" class="kv big" hidden></div>
+      <div id="poList"></div>
+      <h3>🗓️ السجل اليومي القديم (قبل تشغيل البرنامج) <span class="sub" id="prCount"></span></h3>
+      <p class="tip">مبيعات ومصاريف أيام سابقة تُسجَّل بتاريخها للرجوع إليها فقط. لا تدخل في تقارير البرنامج ولا الأرباح ولا المخزون ولا مبيعات اليوم.</p>
+      <div id="prTot" class="kv big" hidden></div>
+      <div id="prList"></div>
+      <div id="pvNet" class="kv big" hidden></div>
+    </section>
     </div>
   </details>
   <details class="sg" data-g="notif">
@@ -1026,7 +1110,7 @@ html.qs-sp #qsSplash{display:flex}
   };
   try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.types) state = Object.assign(state, s); } catch (e) {}
   state.bk = state.bk || { on: false, pass: "", h: 0, ts: "" };
-  state.trash = state.trash || []; state.audit = state.audit || []; state.adjust = state.adjust || []; state.counts = state.counts || []; state.minStock = state.minStock || {}; state.shop = state.shop || {};
+  state.trash = state.trash || []; state.audit = state.audit || []; state.adjust = state.adjust || []; state.prevOut = state.prevOut || []; state.prevRec = state.prevRec || []; state.counts = state.counts || []; state.minStock = state.minStock || {}; state.shop = state.shop || {};
   state.notif = state.notif || { on: false, server: "https://ntfy.sh", topic: "", big: 500, disc: 50, del: true, edit: false, low: true, names: false }; state.notifQ = state.notifQ || [];
   if (state.reqStock === undefined) state.reqStock = true;
   var ACC_EPOCH = (typeof window.QS_ACCOUNTS_EPOCH === "number") ? window.QS_ACCOUNTS_EPOCH : 1;
@@ -1363,7 +1447,7 @@ html.qs-sp #qsSplash{display:flex}
       b.addEventListener("click", function(){ guardDel("حذف عملية بيع «" + x.customer + "»", function(){ deleteSale(x); }); });
       var eb = document.createElement("button"); eb.type = "button"; eb.textContent = "✏️ تعديل"; eb.setAttribute("data-act", "edit");
       eb.addEventListener("click", function(){ guardEdit("تعديل فاتورة «" + x.customer + "»", function(){ openEdit(x); }); });
-      td.appendChild(eb); td.appendChild(document.createTextNode(" ")); td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);
+      if (!x.prev) { td.appendChild(eb); td.appendChild(document.createTextNode(" ")); } td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);
     });
     $("foot").innerHTML = filtered.length
       ? '<tr><td colspan="6">المجموع</td><td class="n">' + fmt(sT, 5) + '</td><td class="n">' + fmt(r(sT * 1000, 3), 3) + '</td><td class="n">' + fmt(sD) + '</td><td class="n">' + fmt(sA) + '</td><td class="n">' + fmt(sPaid) + '</td><td class="n' + (sRem > 0 ? ' debt' : '') + '">' + fmt(sRem) + '</td><td></td></tr>' : "";
@@ -2625,7 +2709,7 @@ function createSync(env){
   var COLLS = {
     sales: arrColl("rows", false), payments: arrColl("payments", false), customers: arrColl("customers", false),
     purchases: arrColl("purchases", true), expenses: arrColl("expenses", true),
-    audit: arrColl("audit", false), trash: arrColl("trash", false), adjust: arrColl("adjust", true), counts: arrColl("counts", true),
+    audit: arrColl("audit", false), trash: arrColl("trash", false), adjust: arrColl("adjust", true), prevOut: arrColl("prevOut", true), prevRec: arrColl("prevRec", true), counts: arrColl("counts", true),
     cfg: {
       priv: false,
       list: function(){ return [{ id: "main", types: (S.types || []).slice(), shamQR: S.shamQR || "", shamInfo: S.shamInfo || "", stockIn: S.stockIn, stockOutPrev: S.stockOutPrev, minStock: S.minStock || {}, shop: S.shop || {}, notif: S.notif || {}, reqStock: S.reqStock !== false }]; },
@@ -3730,6 +3814,167 @@ function createSync(env){
   TABS.forEach(function(k){ $("tb-" + k).addEventListener("click", function(){ showTab(k); }); });
   var tabSaved = "sales"; try { tabSaved = localStorage.getItem("qushoor-tab") || "sales"; } catch (e) {}
   showTab(tabSaved);
+
+  /* ---------- الحسابات السابقة (أرصدة قديمة) ---------- */
+  (function(){
+    var PT = "رصيد سابق";
+    function pmsg(t){ $("pvMsg").textContent = t; }
+    function prevRows(){ return state.rows.filter(function(x){ return x.prev; }); }
+    function mkPrev(name, amt, date, note){
+      var ex = findCustomer(name); if (ex) name = ex.name;
+      return { no: "سابق", date: date || today(), time: "", customer: name, type: PT, payType: "دين", price: 0, tons: 0, kg: 0, gross: r(amt), disc: 0, amount: r(amt), paid: 0, remaining: r(amt), method: "كاش", carried: true, prev: true, note: note || "" };
+    }
+    function pnum(v){
+      var t = String(v || "").replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function(d){ return d.charCodeAt(0) - 1776; }).replace(/[٬\s]/g, "").replace(/٫/g, ".").replace(/،/g, ",");
+      if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ""); else t = t.replace(/,/g, ".");
+      var n = parseFloat(t.replace(/[^0-9.]/g, "")); return isNaN(n) ? 0 : n;
+    }
+    function validAmt(v){ return v > 0 && v <= 1e9 && isFinite(v); }
+    function outRows(){ return (state.prevOut || []).filter(function(o){ return o.amount - (o.paid || 0) > 0.004 || true; }); }
+    function mkOut(kind, name, amt, date, note){
+      var ex = kind === "customer" ? findCustomer(name) : null; if (ex) name = ex.name;
+      return { date: date || today(), time: nowTime(), name: name, kind: kind, amount: r(amt), paid: 0, note: note || "" };
+    }
+    function mkRec(kind, date, amt, name, note){ return { kind: kind, date: date, time: nowTime(), amount: r(amt), name: name || "", note: note || "" }; }
+    function pdate(t){
+      t = String(t).replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function(d){ return d.charCodeAt(0) - 1776; });
+      var m = t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/), y, mo, da;
+      if (m) { y = +m[1]; mo = +m[2]; da = +m[3]; } else { m = t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/); if (!m) return ""; da = +m[1]; mo = +m[2]; y = +m[3]; }
+      var dt = new Date(y, mo - 1, da); if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== da) return "";
+      var o = y + "-" + ("0" + mo).slice(-2) + "-" + ("0" + da).slice(-2); return o < today() ? o : "";
+    }
+    function kindLb(k){ return k === "customer" ? "رصيد زبون" : "مورّد/تاجر"; }
+    function dirUi(){ var d = $("pvDir").value; $("pvNameLb").textContent = d === "in" ? "اسم الزبون" : d === "outS" ? "اسم المورّد / التاجر" : d === "outC" ? "اسم الزبون (له رصيد عندنا)" : "البيان (اختياري، مثال: مبيعات اليوم)"; $("pvDate").parentNode.firstChild.nodeValue = (d === "inS" || d === "outE") ? "تاريخ اليوم القديم" : "تاريخ الدين (اختياري)"; if ((d === "inS" || d === "outE") && $("pvDate").value >= today()) { var y = new Date(); y.setDate(y.getDate() - 1); $("pvDate").value = y.getFullYear() + "-" + ("0" + (y.getMonth() + 1)).slice(-2) + "-" + ("0" + y.getDate()).slice(-2); } }
+    $("pvDir").addEventListener("change", dirUi);
+    function settleOut(o){
+      var left = r(o.amount - (o.paid || 0)); var v = prompt("كم سدّدت من «" + o.name + "»؟ (الباقي " + fmt(left) + " $)", String(left)); if (v === null) return;
+      var a = pnum(v); if (!validAmt(a) || a > left + 0.004) { say("مبلغ غير صحيح."); return; }
+      o.paid = r((o.paid || 0) + a); logAct("حساب صادر", "تسديد «" + o.name + "»", fmt(a) + " $"); save(); render();
+    }
+    function drawOut(box, tot, cnt, list, limit){
+      if (!box) return; box.innerHTML = ""; if (cnt) cnt.textContent = list.length ? "(" + list.length + ")" : "";
+      var T = 0, R = 0;
+      list.slice().reverse().slice(0, limit).forEach(function(o){
+        var d = document.createElement("div"); d.className = "line";
+        var l = document.createElement("span"); l.textContent = o.name + " · " + kindLb(o.kind) + " · " + o.date + (o.note ? " · " + o.note : "");
+        var v = document.createElement("b"); v.className = "num"; v.textContent = fmt(o.amount) + " $" + ((o.paid || 0) > 0 ? " (باقي " + fmt(o.amount - o.paid) + ")" : "");
+        d.appendChild(l); d.appendChild(v);
+        if (o.amount - (o.paid || 0) > 0.004) { var s2 = document.createElement("button"); s2.type = "button"; s2.className = "small"; s2.textContent = "💵 تسديد"; s2.addEventListener("click", function(){ settleOut(o); }); d.appendChild(s2); }
+        var b = document.createElement("button"); b.type = "button"; b.className = "small danger"; b.textContent = "✕ حذف"; b.setAttribute("data-act", "del");
+        b.addEventListener("click", function(){ guardDel("حذف حساب صادر «" + o.name + "»", function(){ var i = state.prevOut.indexOf(o); if (i >= 0) { state.prevOut.splice(i, 1); logAct("حذف", "حذف حساب صادر «" + o.name + "»", fmt(o.amount) + " $", "warn"); save(); render(); } }); });
+        d.appendChild(b); box.appendChild(d);
+      });
+      list.forEach(function(o){ T += o.amount; R += o.amount - (o.paid || 0); });
+      tot.hidden = !list.length; tot.innerHTML = "";
+      if (list.length) { var a = document.createElement("span"); a.textContent = "مجموع الصادر"; var c = document.createElement("b"); c.textContent = fmt(T) + " $ · باقٍ " + fmt(R) + " $"; tot.appendChild(a); tot.appendChild(c); }
+      if (!list.length) { var p = document.createElement("p"); p.className = "tip"; p.textContent = "لا توجد حسابات صادرة مسجَّلة."; box.appendChild(p); }
+      return R;
+    }
+    $("pvDate").value = today();
+    $("pvAdd").addEventListener("click", function(){
+      var name = $("pvName").value.trim(), amt = pnum($("pvAmt").value), dir = $("pvDir").value;
+      if (dir === "inS" || dir === "outE") {
+        if (!validAmt(amt)) { pmsg("اكتب مبلغاً صحيحاً أكبر من صفر."); $("pvAmt").focus(); return; }
+        var d3 = $("pvDate").value; if (!d3) { pmsg("اختر تاريخ اليوم القديم."); $("pvDate").focus(); return; } if (d3 >= today()) { pmsg("السجل القديم يجب أن يكون بتاريخ قبل اليوم."); return; }
+        var rc = mkRec(dir === "inS" ? "sale" : "exp", d3, amt, name, $("pvNote").value.trim()); state.prevRec.push(rc);
+        logAct("سجل قديم", (rc.kind === "sale" ? "إضافة مبيعات قديمة" : "إضافة مصروف قديم") + " بتاريخ " + rc.date, fmt(amt) + " $" + (rc.name ? " — " + rc.name : ""));
+        save(); render(); $("pvName").value = ""; $("pvAmt").value = ""; $("pvNote").value = "";
+        pmsg("✅ سُجّل " + (rc.kind === "sale" ? "دخل" : "مصروف") + " " + fmt(amt) + " $ بتاريخ " + rc.date + "."); $("pvAmt").focus(); return;
+      }
+      if (!name) { pmsg("اكتب الاسم."); $("pvName").focus(); return; }
+      if (dir !== "in") {
+        if (!validAmt(amt)) { pmsg("اكتب مبلغاً صحيحاً أكبر من صفر."); $("pvAmt").focus(); return; }
+        var d2 = $("pvDate").value || today(); if (d2 > today()) { pmsg("التاريخ لا يمكن أن يكون بالمستقبل."); return; }
+        var o = mkOut(dir === "outC" ? "customer" : "supplier", name, amt, d2, $("pvNote").value.trim()); state.prevOut.push(o);
+        logAct("حساب صادر", "إضافة مبلغ علينا لـ«" + o.name + "» (" + kindLb(o.kind) + ")", fmt(amt) + " $" + (o.note ? " — " + o.note : ""));
+        save(); render(); $("pvName").value = ""; $("pvAmt").value = ""; $("pvNote").value = ""; $("pvDate").value = today();
+        pmsg("✅ سُجّل علينا " + fmt(amt) + " $ لـ«" + o.name + "» (صادر)."); $("pvName").focus(); return;
+      }
+      if (name === "زبون عام") { pmsg("اكتب اسم زبون محدد، «زبون عام» لا يصلح لحساب سابق."); return; }
+      if (!validAmt(amt)) { pmsg("اكتب مبلغاً صحيحاً أكبر من صفر."); $("pvAmt").focus(); return; }
+      var d = $("pvDate").value || today(); if (d > today()) { pmsg("التاريخ لا يمكن أن يكون بالمستقبل."); return; }
+      var row = mkPrev(name, amt, d, $("pvNote").value.trim()); state.rows.push(row);
+      logAct("حساب سابق", "إضافة دين سابق على «" + row.customer + "»", fmt(amt) + " $" + (row.note ? " — " + row.note : ""));
+      save(); render(); $("pvName").value = ""; $("pvAmt").value = ""; $("pvNote").value = ""; $("pvDate").value = today();
+      pmsg("✅ تمت إضافة " + fmt(amt) + " $ على «" + row.customer + "»."); $("pvName").focus();
+    });
+    $("pvBulkAdd").addEventListener("click", function(){
+      var bdir = $("pvBulkDir").value;
+      if (bdir === "inS" || bdir === "outE") {
+        var ls = $("pvBulk").value.split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean), okr = [], badr = [];
+        ls.forEach(function(l){
+          var m = l.match(/^(\S+)[\s,،;\t]+([0-9٠-٩۰-۹][0-9٠-٩۰-۹.,٫،]*)\s*\$?\s*(.*)$/), dd = m ? pdate(m[1]) : "", a = m ? pnum(m[2]) : 0;
+          if (m && dd && validAmt(a)) okr.push({ d: dd, a: a, n: m[3].trim() }); else badr.push(l);
+        });
+        if (!okr.length) { pmsg(badr.length ? "لم أفهم أي سطر. الصيغة: التاريخ ثم المبلغ (والتاريخ قبل اليوم)." : "اكتب السجلات أولاً."); return; }
+        var tt = okr.reduce(function(t, o){ return t + o.a; }, 0);
+        if (!confirm("سيتم إضافة " + okr.length + " سجل قديم بمجموع " + fmt(tt) + " $" + (badr.length ? "\nوتجاهل " + badr.length + " سطر غير مفهوم." : "") + "\nمتابعة؟")) return;
+        okr.forEach(function(o){ state.prevRec.push(mkRec(bdir === "inS" ? "sale" : "exp", o.d, o.a, o.n, "")); });
+        logAct("سجل قديم", "إضافة " + okr.length + " سجل قديم دفعة واحدة", fmt(tt) + " $");
+        save(); render(); $("pvBulk").value = badr.join("\n");
+        pmsg("✅ أُضيف " + okr.length + " سجل (" + fmt(tt) + " $)." + (badr.length ? " بقيت " + badr.length + " سطر لم أفهمه في الخانة لتصحيحه." : "")); return;
+      }
+      var lines = $("pvBulk").value.split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean), ok = [], bad = [];
+      lines.forEach(function(l){
+        var m = l.match(/^(.*?)[\s,،:\-–\t]*([0-9٠-٩۰-۹][0-9٠-٩۰-۹.,٫،]*)\s*\$?\s*$/);
+        var nm = m ? m[1].trim() : "", a = m ? pnum(m[2]) : 0;
+        if (nm && nm !== "زبون عام" && validAmt(a)) ok.push({ n: nm, a: a }); else bad.push(l);
+      });
+      if (!ok.length) { pmsg(bad.length ? "لم أفهم أي سطر. الصيغة: الاسم ثم المبلغ في كل سطر." : "اكتب الحسابات أولاً."); return; }
+      var tot = ok.reduce(function(t, o){ return t + o.a; }, 0), bd = $("pvBulkDir").value;
+      if (bd !== "in") {
+        if (!confirm("سيتم إضافة " + ok.length + " حساب صادر (علينا) بمجموع " + fmt(tot) + " $" + (bad.length ? "\nوتجاهل " + bad.length + " سطر غير مفهوم." : "") + "\nمتابعة؟")) return;
+        ok.forEach(function(o){ state.prevOut.push(mkOut(bd === "outC" ? "customer" : "supplier", o.n, o.a, today(), "")); });
+        logAct("حساب صادر", "إضافة " + ok.length + " حساب صادر دفعة واحدة", fmt(tot) + " $");
+        save(); render(); $("pvBulk").value = bad.join("\n");
+        pmsg("✅ أُضيف " + ok.length + " حساب صادر (" + fmt(tot) + " $)." + (bad.length ? " بقيت " + bad.length + " سطر لم أفهمه في الخانة لتصحيحه." : "")); return;
+      }
+      if (!confirm("سيتم إضافة " + ok.length + " حساب سابق بمجموع " + fmt(tot) + " $" + (bad.length ? "\nوتجاهل " + bad.length + " سطر غير مفهوم." : "") + "\nمتابعة؟")) return;
+      ok.forEach(function(o){ state.rows.push(mkPrev(o.n, o.a, today(), "")); });
+      logAct("حساب سابق", "إضافة " + ok.length + " حساب سابق دفعة واحدة", fmt(tot) + " $");
+      save(); render(); $("pvBulk").value = bad.join("\n");
+      pmsg("✅ أُضيف " + ok.length + " حساب (" + fmt(tot) + " $)." + (bad.length ? " بقيت " + bad.length + " سطر لم أفهمه في الخانة لتصحيحه." : ""));
+    });
+    function drawRec(){
+      var box = $("prList"); if (!box) return; box.innerHTML = "";
+      var L = (state.prevRec || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }), si = 0, ex = 0;
+      $("prCount").textContent = L.length ? "(" + L.length + ")" : "";
+      L.forEach(function(o){ if (o.kind === "sale") si += o.amount; else ex += o.amount; });
+      L.slice(0, 100).forEach(function(o){
+        var d = document.createElement("div"); d.className = "line";
+        var l = document.createElement("span"); l.textContent = (o.kind === "sale" ? "⬇️ مبيعات" : "⬆️ مصروف") + " · " + o.date + (o.name ? " · " + o.name : "") + (o.note ? " · " + o.note : "");
+        var v = document.createElement("b"); v.className = "num"; v.textContent = fmt(o.amount) + " $";
+        var b = document.createElement("button"); b.type = "button"; b.className = "small danger"; b.textContent = "✕ حذف"; b.setAttribute("data-act", "del");
+        b.addEventListener("click", function(){ guardDel("حذف سجل قديم بتاريخ " + o.date, function(){ var i = state.prevRec.indexOf(o); if (i >= 0) { state.prevRec.splice(i, 1); logAct("حذف", "حذف سجل قديم بتاريخ " + o.date, fmt(o.amount) + " $", "warn"); save(); render(); } }); });
+        d.appendChild(l); d.appendChild(v); d.appendChild(b); box.appendChild(d);
+      });
+      if (!L.length) { var p = document.createElement("p"); p.className = "tip"; p.textContent = "لا توجد سجلات يومية قديمة."; box.appendChild(p); }
+      var t = $("prTot"); t.hidden = !L.length; t.innerHTML = "";
+      if (L.length) { var a = document.createElement("span"); a.textContent = "مبيعات قديمة / مصاريف قديمة"; var c = document.createElement("b"); c.textContent = fmt(si) + " $ / " + fmt(ex) + " $"; t.appendChild(a); t.appendChild(c); }
+    }
+    function pvDraw(){
+      var box = $("pvList"); if (!box) return; box.innerHTML = "";
+      var list = prevRows(), tot = 0, rem = 0;
+      $("pvCount").textContent = list.length ? "(" + list.length + ")" : "";
+      list.slice().reverse().slice(0, 100).forEach(function(x){
+        var d = document.createElement("div"); d.className = "line";
+        var l = document.createElement("span"); l.textContent = x.customer + " · " + x.date + (x.note ? " · " + x.note : "");
+        var v = document.createElement("b"); v.className = "num"; v.textContent = fmt(x.amount) + " $" + ((x.remaining || 0) < x.amount ? " (باقي " + fmt(x.remaining || 0) + ")" : "");
+        var b = document.createElement("button"); b.type = "button"; b.className = "small danger"; b.textContent = "✕ حذف"; b.setAttribute("data-act", "del");
+        b.addEventListener("click", function(){ guardDel("حذف حساب سابق «" + x.customer + "»", function(){ deleteSale(x); }); });
+        d.appendChild(l); d.appendChild(v); d.appendChild(b); box.appendChild(d);
+      });
+      list.forEach(function(x){ tot += x.amount; rem += (x.remaining || 0); });
+      var t = $("pvTot"); t.hidden = !list.length; t.innerHTML = ""; if (list.length) { var a = document.createElement("span"); a.textContent = "مجموع الحسابات السابقة"; var c = document.createElement("b"); c.textContent = fmt(tot) + " $ · باقٍ " + fmt(rem) + " $"; t.appendChild(a); t.appendChild(c); }
+      if (!list.length) { var p = document.createElement("p"); p.className = "tip"; p.textContent = "لا توجد حسابات سابقة مسجَّلة."; box.appendChild(p); }
+      var ol = outRows(), oR = drawOut($("poList"), $("poTot"), $("poCount"), ol, 100) || 0;
+      var oc = $("outCard"); if (oc) { oc.hidden = !ol.length; if (ol.length) drawOut($("ocList"), $("ocTot"), $("ocCount"), ol, 50); }
+      drawRec();
+      var n = $("pvNet"); n.hidden = !(list.length || ol.length); n.innerHTML = "";
+      if (!n.hidden) { var a2 = document.createElement("span"); a2.textContent = "الصافي (وارد − صادر)"; var c2 = document.createElement("b"); var net = r(rem - oR); c2.textContent = (net < 0 ? "−" : "") + fmt(Math.abs(net)) + " $ " + (net >= 0 ? "لنا" : "علينا"); n.appendChild(a2); n.appendChild(c2); }
+    }
+    QSH.render.push(pvDraw); pvDraw();
+  })();
 
   /* ---------- أقسام الإعدادات: حفظ المفتوح، وفتح القسم عند الحاجة ---------- */
   (function(){
