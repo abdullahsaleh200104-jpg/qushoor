@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مركز قشور الضاهر</title>
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#1f6b4f">
+<meta name="theme-color" content="#4a3322">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قشور الضاهر">
@@ -41,21 +41,21 @@
 </script>
 <style>
 :root{
-  --bg:#f3f4ef; --surface:#ffffff; --fg:#1d2a24; --muted:#66726b; --line:#dfe3da;
-  --accent:#1f6b4f; --accent-fg:#ffffff; --accent-soft:#e2efe8; --danger:#b3382c;
+  --bg:#f6f1e7; --surface:#fffdf8; --fg:#2a2118; --muted:#7a6c5c; --line:#e6dccb;
+  --accent:#3f7a2e; --accent-fg:#ffffff; --accent-soft:#e8f0d8; --danger:#b3382c; --gold:#c8892b; --walnut:#4a3322; --walnut2:#6b4a30;
   --font:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",Arial,sans-serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#121a16; --surface:#1b2520; --fg:#e8eee9; --muted:#97a59c; --line:#2c3a33;
-    --accent:#58b88f; --accent-fg:#0d1a13; --accent-soft:#1f3329; --danger:#ef8478; color-scheme:dark;
+    --bg:#17120d; --surface:#221b14; --fg:#f1e9dc; --muted:#b0a28f; --line:#3a2f23;
+    --accent:#9ccc65; --accent-fg:#172208; --accent-soft:#2c3320; --danger:#ef8478; --gold:#e0a94e; --walnut:#2b1e13; --walnut2:#4a3322; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#121a16; --surface:#1b2520; --fg:#e8eee9; --muted:#97a59c; --line:#2c3a33;
-  --accent:#58b88f; --accent-fg:#0d1a13; --accent-soft:#1f3329; --danger:#ef8478; color-scheme:dark;
+  --bg:#17120d; --surface:#221b14; --fg:#f1e9dc; --muted:#b0a28f; --line:#3a2f23;
+  --accent:#9ccc65; --accent-fg:#172208; --accent-soft:#2c3320; --danger:#ef8478; --gold:#e0a94e; --walnut:#2b1e13; --walnut2:#4a3322; color-scheme:dark;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -127,7 +127,7 @@ h3{font-size:1rem;margin:16px 0 6px}
 #invoice p{margin:4px 0;color:#000}
 #invoice table{width:100%;min-width:0;border-collapse:collapse;font-size:14px}
 #invoice th,#invoice td{border:1px solid #999;padding:6px 8px;text-align:right;color:#000;white-space:normal}
-#invoice th{background:#e2efe8}
+#invoice th{background:#e8f0d8}
 #invoice .d{color:#b3382c;font-weight:700}
 #invoice .ih{text-align:center;margin-bottom:12px}
 #invoice .ft{margin-top:16px;font-size:13px;text-align:center}
@@ -141,7 +141,7 @@ h3{font-size:1rem;margin:16px 0 6px}
   #invoice{position:static;left:auto;width:auto;display:block;color:#000;padding:12px}
   #invoice table{width:100%;min-width:0;border-collapse:collapse;font-size:12px}
   #invoice th,#invoice td{border:1px solid #999;padding:4px 6px;text-align:right;color:#000}
-  #invoice th{background:#e2efe8}
+  #invoice th{background:#e8f0d8}
   #invoice .d{color:#b3382c;font-weight:700}
   #invoice .ih{text-align:center}
   #invoice .ft{margin-top:14px;font-size:11px;text-align:center}
@@ -184,6 +184,67 @@ body[data-nofx~="excel"] #export,body[data-nofx~="excel"] #copy,body[data-nofx~=
 [hidden]{display:none!important}
 @media (max-width:420px){.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){button{transition:opacity .15s}}
+
+/* ===== الهوية البصرية الجديدة: «قِشرة» — جوزي دافئ + فستقي أخضر + عسلي ===== */
+body{background:var(--bg) radial-gradient(900px 340px at 100% -80px,rgba(200,137,43,.16),transparent 70%) no-repeat;font-size:16px}
+.wrap{max-width:820px}
+.top-bar{position:relative;background:linear-gradient(135deg,var(--walnut) 0%,var(--walnut2) 100%);color:#fff6e6;border-radius:20px;padding:16px 18px 16px 14px;box-shadow:0 10px 26px -12px rgba(74,51,34,.65);overflow:hidden;align-items:flex-start}
+.top-bar::after{content:"";position:absolute;inset:auto auto -46px -30px;width:170px;height:170px;border-radius:60% 40% 55% 45%/50% 55% 45% 50%;background:radial-gradient(circle at 35% 35%,rgba(156,204,101,.55),rgba(63,122,46,.0) 70%);pointer-events:none}
+.top-bar h1{display:flex;align-items:center;gap:10px;color:#fff6e6;font-size:1.5rem;letter-spacing:-.01em}
+.top-bar h1::before{content:"";flex:none;width:38px;height:38px;border-radius:12px;background:#fff6e6 url("icons/icon-192.png") center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,246,230,.35)}
+.top-bar .sub{color:#e9d9bd}
+.top-bar #offLine{color:#cfe8a8!important}
+.top-bar #licLine{color:#ffd88a}
+.top-bar #installApp{background:rgba(255,246,230,.14);color:#fff6e6;border-color:rgba(255,246,230,.35);position:relative;z-index:1}
+.card{border-radius:18px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(74,51,34,.04),0 8px 22px -16px rgba(74,51,34,.45);padding:18px}
+.head h2{font-size:1.12rem;color:var(--walnut)}
+:root[data-theme="dark"] .head h2,:root:not([data-theme="light"]) .head h2{color:var(--gold)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .head h2{color:var(--walnut)}}
+input,select,textarea{border-radius:12px;min-height:46px;background:var(--surface);border:1.5px solid var(--line);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+button{border-radius:12px;min-height:44px;border-width:1.5px}
+button:active{transform:scale(.98)}
+button.primary{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 80%,#000));border-color:transparent;box-shadow:0 8px 18px -10px var(--accent);min-height:52px;font-size:1.1rem}
+button.small{min-height:40px}
+td button{min-height:34px;border-radius:9px}
+.seg{border-radius:14px;border-width:1.5px;padding:3px;gap:3px;background:var(--bg)}
+.seg button{border-radius:11px;min-height:42px;background:transparent}
+.seg button[aria-pressed="true"]{box-shadow:0 4px 10px -6px rgba(0,0,0,.5)}
+.result{border-radius:16px;background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--gold) 16%,var(--accent-soft)));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.result .v{font-size:1.5rem;color:var(--walnut)}
+:root[data-theme="dark"] .result .v{color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .result .v{color:var(--accent)}}
+.tablewrap{border-radius:14px;max-height:70vh;overflow:auto;-webkit-overflow-scrolling:touch}
+th{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface));color:var(--walnut2);font-weight:800}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg) 60%,transparent)}
+tbody tr:hover{background:var(--accent-soft)}
+tfoot td{position:sticky;bottom:0}
+.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(100% - 16px,640px);bottom:calc(8px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 34px -12px rgba(74,51,34,.55);padding:6px}
+.tabs button{min-height:54px;border-radius:16px}
+.tabs button[aria-selected="true"]{background:linear-gradient(180deg,var(--walnut2),var(--walnut));color:#fff6e6;box-shadow:0 6px 14px -8px var(--walnut)}
+.tabs button .ic{transition:transform .2s}
+.tabs button[aria-selected="true"] .ic{transform:translateY(-2px) scale(1.12)}
+#msg{bottom:calc(92px + env(safe-area-inset-bottom,0px));border-radius:14px;background:var(--walnut);color:#fff6e6}
+#undoBar{bottom:calc(146px + env(safe-area-inset-bottom,0px));border-radius:14px;background:var(--walnut);color:#fff6e6}
+#undoBar button{background:#fff6e6;color:var(--walnut)}
+body{padding-block:16px 130px}
+.tile{border-radius:16px;background:linear-gradient(160deg,var(--surface),var(--accent-soft));border-color:color-mix(in srgb,var(--accent) 22%,var(--line));padding:12px 14px}
+.tile .v{font-size:1.4rem;color:var(--walnut)}
+:root[data-theme="dark"] .tile .v{color:var(--fg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile .v{color:var(--fg)}}
+.tile .v.debt{color:var(--danger)}.tile .v.good{color:var(--accent)}
+.kv.big{border-radius:14px}
+.dlg{background:rgba(35,24,14,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dlgbox{border-radius:20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.ci{border-radius:14px}
+.gate .card:first-child{background:linear-gradient(135deg,var(--walnut),var(--walnut2));color:#fff6e6;border:0}
+.gate .card:first-child .sub{color:#e9d9bd}
+@media (prefers-reduced-motion:no-preference){
+ .tabpanel{animation:qsIn .22s ease-out}
+ @keyframes qsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+ button,input,select{transition:opacity .15s,transform .1s,border-color .15s,box-shadow .15s,background-color .15s}
+}
+@media (max-width:420px){.top-bar h1{font-size:1.25rem}.card{padding:14px}}
 </style>
 </head>
 <body>
@@ -253,6 +314,30 @@ body[data-nofx~="excel"] #export,body[data-nofx~="excel"] #copy,body[data-nofx~=
   </div>
 
   <div class="tabpanel" id="tab-sales">
+  <section class="card" id="wzCard" aria-label="ميزان الأكياس">
+    <div class="head"><h2>⚖️ ميزان الأكياس <span class="sub" id="wzBadge"></span></h2><button class="small" id="wzToggle" type="button" aria-expanded="false">فتح</button></div>
+    <div id="wzBody" hidden>
+      <p class="tip" style="margin-bottom:10px">اكتب وزن كل كيس أثناء الوزن، ويُحسب المجموع والباقي مباشرة. مؤقت، يبقى محفوظاً على جهازك حتى تمسحه.</p>
+      <div class="grid">
+        <label>الكمية المطلوبة (كغ)<input id="wzTarget" class="num" inputmode="decimal" placeholder="مثلاً 700" autocomplete="off"></label>
+        <label>وزن الكيس (كغ)<input id="wzBag" class="num" inputmode="decimal" placeholder="اكتب الوزن ثم إدخال" autocomplete="off" enterkeyhint="done"></label>
+      </div>
+      <button class="primary" id="wzAdd" type="button" style="margin-top:10px">＋ إضافة كيس</button>
+      <div class="result" id="wzRes" style="margin-top:12px">
+        <div><div class="k">عدد الأكياس</div><div class="v num" id="wzN">0</div></div>
+        <div><div class="k">المجموع (كغ)</div><div class="v num" id="wzSum">0</div></div>
+        <div><div class="k" id="wzRemK">المتبقي (كغ)</div><div class="v num" id="wzRem">—</div></div>
+      </div>
+      <div id="wzBar" style="height:10px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden"><div id="wzFill" style="height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s"></div></div>
+      <p class="tip" id="wzWarn" style="margin-top:8px;font-weight:700" role="status"></p>
+      <div id="wzList" style="margin-top:8px"></div>
+      <div class="actions">
+        <button id="wzUndo" type="button">↩ حذف آخر كيس</button>
+        <button id="wzClear" type="button" class="danger">مسح الكل</button>
+        <button id="wzUse" type="button" class="primary" style="margin-top:0">✔ استخدام المجموع في البيع</button>
+      </div>
+    </div>
+  </section>
   <section class="card" id="pricingCard" aria-label="التسعير">
     <div class="grid">
       <div class="full row">
@@ -1150,10 +1235,11 @@ body[data-nofx~="excel"] #export,body[data-nofx~="excel"] #copy,body[data-nofx~=
   });
 
   /* ---------- list & search ---------- */
-  $("search").addEventListener("input", function(){ render(); });
+  var srchT=null; $("search").addEventListener("input", function(){ clearTimeout(srchT); srchT=setTimeout(function(){ rowLimit=ROW_PAGE; render(); }, 160); });
 
   var debtMap = {};
   function showPayInfo(){ var c = $("payCust").value; $("payInfo").textContent = c ? "الدين الحالي على «" + c + "»: " + fmt(debtMap[c] || 0) + " $" : "لا توجد ديون مستحقة."; $("payBtn").disabled = !c; }
+  var ROW_PAGE = 100, rowLimit = ROW_PAGE;
   function render(){
     var tb = $("rows"); tb.innerHTML = "";
     var sT = 0, sD = 0, sA = 0, sPaid = 0, sRem = 0;
@@ -1164,9 +1250,17 @@ body[data-nofx~="excel"] #export,body[data-nofx~="excel"] #copy,body[data-nofx~=
       return !query || x.customer.toLowerCase().indexOf(query) >= 0 || x.type.toLowerCase().indexOf(query) >= 0;
     });
     if (!filtered.length) tb.innerHTML = '<tr><td class="empty" colspan="13">لا توجد نتائج مطابقة للبحث أو القائمة فارغة.</td></tr>';
+    var firstShown = Math.max(0, filtered.length - rowLimit);
+    if (firstShown > 0) {
+      var mr = document.createElement("tr"), mtd = document.createElement("td"), mb = document.createElement("button");
+      mtd.colSpan = 13; mtd.style.textAlign = "center"; mb.type = "button"; mb.className = "small";
+      mb.textContent = "عرض عمليات أقدم (" + firstShown + " مخفية)";
+      mb.addEventListener("click", function(){ rowLimit += ROW_PAGE; render(); });
+      mtd.appendChild(mb); mr.appendChild(mtd); tb.appendChild(mr);
+    }
     filtered.forEach(function(x, idx){
-      var realIndex = state.rows.indexOf(x);
       sT += x.tons; sD += (x.disc || 0); sA += x.amount; sPaid += (x.paid || 0); sRem += (x.remaining || 0);
+      if (idx < firstShown) return;
       var tr = document.createElement("tr");
       var cols = [x.no || (idx + 1), dt(x), x.customer + (x.edits && x.edits.length ? " ✏️" : ""), x.type, x.payType + (x.method === "شام كاش" ? " · شام كاش" : ""), fmt(x.price), fmt(x.tons, 5), fmt(kgOf(x), 3), fmt(x.disc || 0), fmt(x.amount), fmt(x.paid || 0), fmt(x.remaining || 0)];
       cols.forEach(function(c, k){
@@ -1186,10 +1280,10 @@ body[data-nofx~="excel"] #export,body[data-nofx~="excel"] #copy,body[data-nofx~=
       ? '<tr><td colspan="6">المجموع</td><td class="n">' + fmt(sT, 5) + '</td><td class="n">' + fmt(r(sT * 1000, 3), 3) + '</td><td class="n">' + fmt(sD) + '</td><td class="n">' + fmt(sA) + '</td><td class="n">' + fmt(sPaid) + '</td><td class="n' + (sRem > 0 ? ' debt' : '') + '">' + fmt(sRem) + '</td><td></td></tr>' : "";
     $("count").textContent = state.rows.length ? "(" + state.rows.length + ")" : "";
     var sel = $("invCust"), cur = sel.value; sel.innerHTML = "";
-    var cs = []; state.rows.forEach(function(x){ if (cs.indexOf(x.customer) < 0) cs.push(x.customer); });
+    var cs = [], csSeen = Object.create(null); state.rows.forEach(function(x){ if (!csSeen[x.customer]) { csSeen[x.customer] = 1; cs.push(x.customer); } });
     cs.forEach(function(c){ var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
-    if (cs.indexOf(cur) >= 0) sel.value = cur;
-    debtMap = {}; state.rows.forEach(function(x){ if ((x.remaining || 0) > 0) debtMap[x.customer] = r((debtMap[x.customer] || 0) + x.remaining); });
+    if (csSeen[cur]) sel.value = cur;
+    debtMap = Object.create(null); state.rows.forEach(function(x){ if ((x.remaining || 0) > 0) debtMap[x.customer] = r((debtMap[x.customer] || 0) + x.remaining); });
     var pc = $("payCust"), pcur = pc.value; pc.innerHTML = "";
     Object.keys(debtMap).forEach(function(c){ var o = document.createElement("option"); o.value = c; o.textContent = c; pc.appendChild(o); });
     if (debtMap[pcur] != null) pc.value = pcur;
@@ -2146,17 +2240,19 @@ function home_(ss, d) {
     if (!create) return null; var m = { name: name, phone: "", notes: "" }; state.customers.push(m); return m;
   }
   function custAgg(){
-    var m = {};
+    var m = Object.create(null);
     function g(n){ return m[n] = m[n] || { name: n, n: 0, tons: 0, net: 0, paid: 0, rem: 0, last: "", phone: "", notes: "" }; }
     state.customers.forEach(function(c){ var o = g(c.name); o.phone = c.phone || ""; o.notes = c.notes || ""; });
     state.rows.forEach(function(x){ var o = g(x.customer); o.n++; o.tons += x.tons; o.net += x.amount; o.paid += (x.paid || 0); o.rem += (x.remaining || 0); if (x.date > o.last) o.last = x.date; });
     return Object.keys(m).map(function(k){ return m[k]; });
   }
   function renderCust(){
-    var dl = $("custNames"); if (dl) { dl.innerHTML = ""; custAgg().forEach(function(c){ var o = document.createElement("option"); o.value = c.name; dl.appendChild(o); }); }
+    var agg = custAgg();
+    var dl = $("custNames"); if (dl) { dl.innerHTML = ""; var frag = document.createDocumentFragment(); agg.forEach(function(c){ var o = document.createElement("option"); o.value = c.name; frag.appendChild(o); }); dl.appendChild(frag); }
+    var tabD = $("tab-debts"); if (tabD && tabD.hidden) return;
     if (curCust) renderCustDetail();
     var box = $("custItems"); if (!box) return;
-    var q = $("custSearch").value.trim().toLowerCase(), list = custAgg().filter(function(c){
+    var q = $("custSearch").value.trim().toLowerCase(), list = agg.filter(function(c){
       return !q || (c.name + " " + c.phone + " " + c.notes).toLowerCase().indexOf(q) >= 0;
     }), so = $("custSort").value;
     list.sort(function(a, b){ return so === "name" ? a.name.localeCompare(b.name, "ar") : so === "recent" ? (b.last > a.last ? 1 : b.last < a.last ? -1 : 0) : (b.rem - a.rem) || a.name.localeCompare(b.name, "ar"); });
@@ -3535,6 +3631,82 @@ function createSync(env){
   TABS.forEach(function(k){ $("tb-" + k).addEventListener("click", function(){ showTab(k); }); });
   var tabSaved = "sales"; try { tabSaved = localStorage.getItem("qushoor-tab") || "sales"; } catch (e) {}
   showTab(tabSaved);
+
+  /* ---------- ميزان الأكياس (مؤقت، يعمل بدون قاعدة بيانات) ---------- */
+  (function(){
+    var WK = "qushoor-weigh", W = { target: "", bags: [] }, editI = -1;
+    try { var w0 = JSON.parse(localStorage.getItem(WK) || "null"); if (w0 && Array.isArray(w0.bags)) { W.target = String(w0.target || ""); W.bags = w0.bags.map(Number).filter(function(v){ return v > 0 && isFinite(v); }); } } catch (e) {}
+    function wsave(){ try { localStorage.setItem(WK, JSON.stringify(W)); } catch (e) {} }
+    function sum(){ var t = 0; W.bags.forEach(function(v){ t += v; }); return r(t, 3); }
+    function wrender(){
+      var tot = sum(), tg = num(W.target), n = W.bags.length;
+      $("wzN").textContent = n; $("wzSum").textContent = fmt(tot, 3);
+      var rem = tg > 0 ? r(tg - tot, 3) : null;
+      $("wzRemK").textContent = rem !== null && rem < 0 ? "زيادة (كغ)" : "المتبقي (كغ)";
+      $("wzRem").textContent = rem === null ? "—" : fmt(Math.abs(rem), 3);
+      $("wzRem").className = "v num" + (rem !== null && rem < 0 ? " debt" : rem === 0 ? " good" : "");
+      $("wzFill").style.width = (tg > 0 ? Math.min(100, tot / tg * 100) : 0) + "%";
+      $("wzFill").style.background = rem !== null && rem < 0 ? "var(--danger)" : "var(--accent)";
+      var wn = $("wzWarn"); wn.className = "tip";
+      if (rem !== null && rem === 0 && n) { wn.textContent = "✅ وصلت للكمية المطلوبة بالضبط."; wn.style.color = "var(--accent)"; }
+      else if (rem !== null && rem < 0) { wn.textContent = "⚠️ تجاوزت المطلوب بمقدار " + fmt(-rem, 3) + " كغ."; wn.style.color = "var(--danger)"; }
+      else if (rem !== null && n) { wn.textContent = "باقي " + fmt(rem, 3) + " كغ" + (n ? " (متوسط الكيس " + fmt(tot / n, 1) + " كغ)" : ""); wn.style.color = "var(--muted)"; }
+      else { wn.textContent = ""; }
+      $("wzBadge").textContent = n ? "· " + n + " كيس · " + fmt(tot, 1) + " كغ" : "";
+      var box = $("wzList"); box.innerHTML = "";
+      var frag = document.createDocumentFragment();
+      for (var i = W.bags.length - 1; i >= 0; i--) (function(i){
+        var d = document.createElement("div"); d.className = "line";
+        var l = document.createElement("span"); l.textContent = "كيس " + (i + 1);
+        d.appendChild(l);
+        if (editI === i) {
+          var inp = document.createElement("input"); inp.className = "num"; inp.inputMode = "decimal"; inp.value = W.bags[i]; inp.style.maxWidth = "120px";
+          var ok = document.createElement("button"); ok.type = "button"; ok.className = "small"; ok.textContent = "حفظ";
+          function commit(){ var v = num(inp.value); if (v > 0) { W.bags[i] = r(v, 3); } editI = -1; wsave(); wrender(); }
+          ok.addEventListener("click", commit); inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); commit(); } if (e.key === "Escape") { editI = -1; wrender(); } });
+          d.appendChild(inp); d.appendChild(ok); setTimeout(function(){ inp.focus(); inp.select(); }, 0);
+        } else {
+          var v = document.createElement("b"); v.className = "num"; v.textContent = fmt(W.bags[i], 3) + " كغ"; d.appendChild(v);
+          var eb = document.createElement("button"); eb.type = "button"; eb.className = "small"; eb.textContent = "✏️ تعديل";
+          eb.addEventListener("click", function(){ editI = i; wrender(); });
+          var db = document.createElement("button"); db.type = "button"; db.className = "small danger"; db.textContent = "✕ حذف";
+          db.addEventListener("click", function(){ W.bags.splice(i, 1); editI = -1; wsave(); wrender(); });
+          var bw = document.createElement("span"); bw.appendChild(eb); bw.appendChild(document.createTextNode(" ")); bw.appendChild(db); d.appendChild(bw);
+        }
+        frag.appendChild(d);
+      })(i);
+      box.appendChild(frag);
+      $("wzUndo").disabled = !n; $("wzClear").disabled = !n && !W.target; $("wzUse").disabled = !n;
+    }
+    function addBag(){
+      var v = num($("wzBag").value);
+      if (!(v > 0)) { say("اكتب وزن الكيس بالكيلوغرام."); $("wzBag").focus(); return; }
+      if (v > 5000) { say("الوزن كبير جداً، تأكد من الرقم."); return; }
+      W.bags.push(r(v, 3)); $("wzBag").value = ""; wsave(); wrender(); $("wzBag").focus();
+    }
+    $("wzAdd").addEventListener("click", addBag);
+    $("wzBag").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); addBag(); } });
+    $("wzTarget").value = W.target;
+    $("wzTarget").addEventListener("input", function(){ W.target = $("wzTarget").value; wsave(); wrender(); });
+    $("wzUndo").addEventListener("click", function(){ W.bags.pop(); editI = -1; wsave(); wrender(); });
+    $("wzClear").addEventListener("click", function(){
+      if (!confirm("مسح كل الأكياس والكمية المطلوبة؟")) return;
+      W.bags = []; W.target = ""; $("wzTarget").value = ""; editI = -1; wsave(); wrender();
+    });
+    $("wzUse").addEventListener("click", function(){
+      var t = sum(); if (!(t > 0)) return;
+      state.unit = "kg"; $("unit").value = "kg"; setMode("qty"); $("qty").value = String(t); calc();
+      say("تم نقل " + fmt(t, 3) + " كغ إلى خانة الكمية. أكمل السعر واسم الزبون ثم أضف البيع.");
+      var pc = $("pricingCard"); if (pc && pc.scrollIntoView) pc.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+    $("wzToggle").addEventListener("click", function(){
+      var open = $("wzBody").hidden; $("wzBody").hidden = !open; this.textContent = open ? "إخفاء" : "فتح"; this.setAttribute("aria-expanded", String(open));
+      try { localStorage.setItem(WK + "-open", open ? "1" : "0"); } catch (e) {}
+      if (open) $("wzBag").focus();
+    });
+    try { if (localStorage.getItem(WK + "-open") === "1" || W.bags.length) { $("wzBody").hidden = false; $("wzToggle").textContent = "إخفاء"; $("wzToggle").setAttribute("aria-expanded", "true"); } } catch (e) {}
+    wrender();
+  })();
 
   loginTip();
 
