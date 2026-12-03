@@ -2574,10 +2574,14 @@ function createSync(env){
     audit: arrColl("audit", false), trash: arrColl("trash", false), adjust: arrColl("adjust", true), counts: arrColl("counts", true),
     cfg: {
       priv: false,
-      list: function(){ return [{ id: "main", types: (S.types || []).slice(), shamQR: S.shamQR || "", shamInfo: S.shamInfo || "", stockIn: S.stockIn || {}, stockOutPrev: S.stockOutPrev || {}, minStock: S.minStock || {}, shop: S.shop || {}, notif: S.notif || {}, reqStock: S.reqStock !== false }]; },
+      list: function(){ return [{ id: "main", types: (S.types || []).slice(), shamQR: S.shamQR || "", shamInfo: S.shamInfo || "", stockIn: S.stockIn, stockOutPrev: S.stockOutPrev, minStock: S.minStock || {}, shop: S.shop || {}, notif: S.notif || {}, reqStock: S.reqStock !== false }]; },
       put: function(rec){
         S.types = (rec.types || []).slice(); S.shamQR = rec.shamQR || ""; S.shamInfo = rec.shamInfo || "";
-        S.stockIn = rec.stockIn || {}; S.stockOutPrev = rec.stockOutPrev || {}; S.minStock = rec.minStock || {}; S.shop = rec.shop || {}; S.notif = rec.notif || {}; S.reqStock = rec.reqStock !== false;
+        /* المخزون يحسبه جهاز المدير فقط: جهاز العامل لا يستبدل مخزوناً وصله بقيمة فارغة */
+        var _w = !(S.cloud && S.cloud.mgr), _has = function(o){ return !!o && Object.keys(o).length > 0; };
+        if (rec.stockIn !== undefined && (!_w || _has(rec.stockIn) || S.stockIn === undefined)) S.stockIn = rec.stockIn || {};
+        if (rec.stockOutPrev !== undefined && (!_w || _has(rec.stockOutPrev) || S.stockOutPrev === undefined)) S.stockOutPrev = rec.stockOutPrev || {};
+        S.minStock = rec.minStock || {}; S.shop = rec.shop || {}; S.notif = rec.notif || {}; S.reqStock = rec.reqStock !== false;
       },
       remove: function(){}
     }
@@ -3425,6 +3429,8 @@ function createSync(env){
   }
   function availTons(type, ex){
     if (state.stockIn === undefined) return { known: false, has: false, avail: 0 };
+    /* جهاز عامل مرتبط ولم يصله مخزون من المدير بعد (فارغ): المخزون غير معروف، لا نمنع البيع بسببه */
+    if (state.cloud && state.cloud.on && !state.cloud.mgr && !Object.keys(state.stockIn).length) return { known: false, has: false, avail: 0 };
     var inn = state.stockIn[type], sold = 0;
     state.rows.forEach(function(x){ if (!x.carried && x.type === type && x !== ex) sold += x.tons; });
     return { known: true, has: inn !== undefined, avail: (inn || 0) - ((state.stockOutPrev || {})[type] || 0) - sold };
@@ -3445,7 +3451,10 @@ function createSync(env){
     var el = $("stockHint"); if (!el) return;
     if (state.reqStock === false) { el.hidden = true; return; }
     var a = availTons(state.selected); el.hidden = false;
-    if (!a.known) { el.textContent = ""; el.hidden = true; return; }
+    if (!a.known) {
+      var wk = state.cloud && state.cloud.on && !state.cloud.mgr;
+      el.textContent = wk ? "ℹ️ لم يصل المخزون من جهاز المدير بعد (يلزم مزامنة). لا يُمنع البيع حالياً." : ""; el.className = "tip full"; el.hidden = !wk; return;
+    }
     if (!a.has) { el.textContent = "⛔ لا يوجد مخزون لهذا الصنف. أضف وارداً أولاً."; el.className = "tip debt full"; return; }
     var mn = (state.minStock || {})[state.selected] || 0, low = a.avail <= mn + 1e-9;
     el.textContent = (low ? "⚠️ " : "📦 ") + "المتوفر: " + fmt(Math.max(0, a.avail), 3) + " طن (" + fmt(Math.max(0, a.avail) * 1000, 0) + " كغ)" + (low ? " — مخزون منخفض" : "");
