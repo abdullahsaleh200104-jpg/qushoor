@@ -279,6 +279,20 @@ html.qs-sp #qsSplash{display:flex}
 #qsSplash i::after{content:"";display:block;height:100%;width:40%;border-radius:9px;background:#9ccc65}
 @media (prefers-reduced-motion:no-preference){#qsSplash img{animation:qsPop .7s cubic-bezier(.2,1.3,.4,1) both}#qsSplash i::after{animation:qsBar 1s ease-in-out infinite alternate}
  @keyframes qsPop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}@keyframes qsBar{from{margin-inline-start:0}to{margin-inline-start:60%}}}
+
+/* ===== الإعدادات: أقسام قابلة للطي ===== */
+.sg{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 22px -18px rgba(74,51,34,.5);overflow:hidden}
+.sg>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:64px;-webkit-tap-highlight-color:transparent}
+.sg>summary::-webkit-details-marker{display:none}
+.sg>summary::after{content:"‹";margin-inline-start:auto;font-size:1.6rem;color:var(--muted);transition:transform .2s;transform:rotate(0)}
+.sg[open]>summary::after{transform:rotate(-90deg)}
+.sg[open]>summary{border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent,var(--accent-soft))}
+.sgi{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;background:var(--accent-soft)}
+.sgt{display:flex;flex-direction:column;min-width:0}.sgt b{font-size:1.05rem}.sgt small{color:var(--muted);font-size:.8rem;white-space:normal}
+.sgb{display:flex;flex-direction:column;gap:12px;padding:12px}
+.sgb>.card{box-shadow:none;border-radius:14px;background:var(--bg)}
+.sgb>.card input:not([type=checkbox]),.sgb>.card select,.sgb>.card textarea{background:var(--surface)}
+.sg:not(:has(.card:not([hidden]))){display:none}
 </style>
 </head>
 <body>
@@ -321,6 +335,7 @@ html.qs-sp #qsSplash{display:flex}
       <p class="sub" id="cloudLine"></p>
       <button id="cfBanner" class="small" type="button" hidden></button>
     </div>
+    <button id="bellBtn" class="small" type="button" aria-label="الإشعارات" style="position:relative;z-index:1;background:rgba(255,246,230,.14);color:#fff6e6;border-color:rgba(255,246,230,.35)">🔔<span id="bellBadge" hidden style="position:absolute;top:-6px;inset-inline-start:-6px;min-width:20px;height:20px;border-radius:99px;background:#d93b3a;color:#fff;font-size:.72rem;line-height:20px;padding:0 5px;font-weight:800"></span></button>
     <button id="installApp" class="small" type="button" aria-expanded="false">📥 إضافة اختصار للشاشة</button>
   </div>
   <div id="installHelp" class="help" hidden></div>
@@ -684,168 +699,207 @@ html.qs-sp #qsSplash{display:flex}
   </div>
 
   <div class="tabpanel" id="tab-settings" hidden>
-  <section class="card mgr-only" id="shopCard" aria-label="هوية الفواتير">
-    <div class="head"><h2>🧾 هوية الفواتير</h2></div>
-    <p class="tip">تظهر على كل فاتورة وكشف حساب. تتزامن مع أجهزة العمال.</p>
-    <div class="grid">
-      <label class="full">اسم المحل<input id="shName" autocomplete="off" placeholder="مركز قشور الضاهر"></label>
-      <label>هاتف المحل<input id="shPhone" class="num" inputmode="tel" autocomplete="off"></label>
-      <label>العنوان<input id="shAddr" autocomplete="off"></label>
-      <label class="full">سطر أسفل الفاتورة<input id="shFoot" autocomplete="off" placeholder="مثال: شكراً لتعاملكم معنا"></label>
-    </div>
-    <div id="shLogoPrev" style="margin:10px 0"></div>
-    <div class="actions"><label class="btnlink" style="cursor:pointer;margin:0">🖼️ رفع الشعار<input id="shLogo" type="file" accept="image/*" hidden></label><button id="shLogoDel" class="danger" type="button">حذف الشعار</button></div>
-  </section>
-  <section class="card mgr-only" id="trashCard" aria-label="سلة المحذوفات">
-    <div class="head"><h2>🗑️ سلة المحذوفات <span id="trashCount" class="sub"></span></h2><button id="trashEmpty" class="small danger" type="button">إفراغ</button></div>
-    <div id="trashList"></div>
-  </section>
-  <section class="card mgr-only" id="auditCard" aria-label="سجل العمليات">
-    <div class="head"><h2>📜 سجل العمليات</h2>
-      <select id="auditFilter" style="width:auto"><option value="">الكل</option><option value="warn">التنبيهات فقط</option><option value="خصم">الخصومات</option><option value="تعديل">التعديلات</option><option value="حذف">الحذف</option><option value="استرجاع">الاسترجاع</option></select></div>
-    <div id="auditList"></div>
-  </section>
-  <section class="card mgr-only" id="notifCard" aria-label="إشعارات المدير">
-    <div class="head"><h2>🔔 إشعارات فورية على جوالك</h2></div>
-    <p class="tip">يصلك إشعار على جوالك حتى والبرنامج مغلق، عندما يبيع العامل مبلغاً كبيراً أو يعطي خصماً أو يحذف أو ينقص مخزون. تُرسل من جوال العامل مباشرة عبر خدمة <b>ntfy</b> المجانية (بلا حساب).</p>
-    <label class="chk"><input id="ntOn" type="checkbox"> تفعيل الإشعارات</label>
-    <div id="ntBox" hidden>
-      <ol class="tip" style="padding-inline-start:20px;line-height:1.9"><li>ثبّت تطبيق <b>ntfy</b> على جوالك (Android / iPhone).</li><li>داخله اضغط + ثم الصق رابط الاشتراك أدناه (أو اكتب اسم الموضوع).</li><li>جرّب «إرسال إشعار تجريبي».</li></ol>
-      <label>رابط الاشتراك (سرّي، لا تشاركه)<input id="ntSub" readonly style="direction:ltr;text-align:left"></label>
-      <div class="actions"><button id="ntCopy" class="small" type="button">📋 نسخ</button><button id="ntTest" class="small" type="button">🔔 إرسال إشعار تجريبي</button></div>
-      <div class="grid" style="margin-top:8px"><label>نبّهني عند بيع بمبلغ ≥ ($)<input id="ntBig" class="num" inputmode="decimal"></label><label>نبّهني عند خصم ≥ ($)<input id="ntDisc" class="num" inputmode="decimal"></label></div>
-      <label class="chk"><input id="ntDel" type="checkbox"> عند أي حذف</label>
-      <label class="chk"><input id="ntEdit" type="checkbox"> عند تعديل فاتورة</label>
-      <label class="chk"><input id="ntLow" type="checkbox"> عند نقص المخزون</label>
-      <label class="chk"><input id="ntNames" type="checkbox"> إظهار اسم الزبون داخل الإشعار (يمر عبر خادم ntfy)</label>
-      <label>خادم الإشعارات (اتركه كما هو، أو خادمك الخاص)<input id="ntServer" style="direction:ltr;text-align:left"></label>
-    </div>
-  </section>
-  <section class="card mgr-only" id="licCard" aria-label="الترخيص">
-    <div class="head"><h2>🔑 ميزات خاصة بالزبون (اختياري)</h2></div>
-    <div id="licInfo" class="tip" style="line-height:1.9"></div>
-    <label style="margin-top:8px">كود الميزات الخاصة (يعطيك إياه المطوّر؛ البرنامج يعمل بدونه)<textarea id="licNew" rows="3" placeholder="L2...."></textarea></label>
-    <button id="licUpd" type="button" class="small" style="margin-top:6px">تطبيق الكود</button>
-    <p class="msg" id="licMsg" role="status"></p>
-  </section>
-  <section class="card mgr-only" id="bkCard" aria-label="النسخ الاحتياطي">
-    <div class="head"><h2>💾 النسخ الاحتياطي والاسترجاع</h2></div>
-    <p class="tip">إذا حُذف البرنامج أو تغيّر الجهاز، تسترجع بياناتك (المبيعات، الزبائن، الوارد، الإعدادات، الحسابات) من نسختك الاحتياطية بعد التفعيل.</p>
-    <div class="actions"><button id="bkFileOut" type="button">⬇️ تنزيل نسخة احتياطية (ملف مشفّر)</button><label class="btnlink" style="cursor:pointer;margin:0">⬆️ استرجاع من ملف<input id="bkFileIn" type="file" hidden></label></div>
-    <div id="bkCloud">
-      <h3>☁️ نسخ احتياطي تلقائي للسحابة</h3>
-      <p class="tip">تُرفع بياناتك <b>مشفّرة بالكامل</b> (AES-256) برمز الاسترجاع الذي تختاره أنت. لا يعرفه المطوّر ولا Firebase، وإذا نسيته لا يمكن استرجاع النسخة.</p>
-      <label>رمز الاسترجاع (6 أحرف على الأقل)<input id="bkPass" type="password" autocomplete="off"></label>
-      <label class="chk"><input id="bkOn" type="checkbox"> تفعيل النسخ التلقائي (بعد كل تغيير، حين يتوفر إنترنت)</label>
-      <p class="tip" id="bkInfo" style="margin-top:6px"></p>
-      <div class="actions"><button id="bkNow" type="button">☁️ نسخ الآن</button><button id="bkRestoreCloud" type="button">⬇️ استرجاع من السحابة</button></div>
-    </div>
-    <p class="msg" id="bkMsg" role="status"></p>
-  </section>
-  <section class="card" id="cloudCard" aria-label="ربط الأجهزة">
-    <div class="head"><h2>☁️ ربط الأجهزة (مدير وعمال)</h2></div>
-    <p class="tip" id="cloudStat" style="margin-bottom:8px"></p>
-    <p class="msg" id="cloudMsg" role="status"></p>
-    <div id="cloudOff">
-      <p class="tip">اربط أكثر من جوال: العامل يسجّل المبيعات بالمحل والمدير يتابع مباشرة من أي مكان. يعمل بدون إنترنت ويزامن لما يرجع النت، وإذا عدّل جهازان نفس الفاتورة بنفس الوقت بيطلعلك تنبيه.</p>
-      <details style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">① خطوات إنشاء مشروع Firebase مجاني (مرة واحدة)</summary>
-        <ol class="tip" style="padding-inline-start:20px;line-height:1.9;margin-top:8px">
-          <li>افتح <b>console.firebase.google.com</b> وسجّل بحساب Google ثم <b>Add project</b> (أي اسم، وعطّل Google Analytics).</li>
-          <li>من ⚙️ <b>Project settings</b> ← <b>Your apps</b> ← أيقونة الويب <b>&lt;/&gt;</b> ← سمّه واضغط Register. انسخ كامل كود <b>firebaseConfig</b>.</li>
-          <li>من <b>Build ← Firestore Database ← Create database</b>، اختر أقرب موقع، ثم <b>Start in production mode</b>.</li>
-          <li>افتح تبويب <b>Rules</b>، احذف كل شيء والصق القواعد التالية، ثم <b>Publish</b>.</li>
-        </ol>
-        <textarea id="fbRules" readonly rows="11" style="min-height:190px"></textarea>
-        <button id="fbRulesCopy" class="small" type="button" style="margin-top:6px">📋 نسخ القواعد</button>
-      </details>
-      <h3>② أنا المدير: إنشاء مساحة جديدة</h3>
-      <label>الصق إعدادات Firebase كما هي<textarea id="fbCfg" placeholder="const firebaseConfig = { apiKey: &quot;...&quot;, authDomain: &quot;...&quot;, projectId: &quot;...&quot;, ... };"></textarea></label>
-      <label style="margin-top:8px">اسم هذا الجهاز<input id="mgrDev" value="جوال المدير" autocomplete="off"></label>
-      <button class="primary" id="cloudCreate" type="button">إنشاء المساحة ورفع بياناتي</button>
-      <h3>③ جهاز عامل (أو مدير إضافي): لصق رمز الربط</h3>
-      <label>رمز الربط (من المدير)<textarea id="joinCode" placeholder="QSH1...."></textarea></label>
-      <label style="margin-top:8px">اسم هذا الجهاز<input id="joinDev" placeholder="مثال: جوال العامل" autocomplete="off"></label>
-      <button class="primary" id="cloudJoin" type="button">ربط هذا الجهاز</button>
-    </div>
-    <div id="cloudOn" hidden>
-      <div class="actions"><button id="cloudNow" type="button">🔄 مزامنة الآن</button><button id="cloudLeave" class="danger" type="button">فصل هذا الجهاز</button></div>
-      <div class="mgr-only" id="cloudMgr">
-        <h3>➕ دعوة جهاز جديد</h3>
-        <div class="actions"><button id="invW" type="button">رمز ربط لجهاز عامل</button><button id="invM" type="button">رمز لمدير إضافي</button></div>
-        <div id="invPermBox" hidden class="dev" style="margin-top:8px">
-          <p class="tip" style="margin-bottom:6px">اختر بنفسك ما يُسمح للعامل به. ما لا تحدده <b>لن يظهر عنده إطلاقاً</b> (تقدر تغيّره لاحقاً من قائمة الأجهزة).</p>
-          <div id="invPermList"></div>
-          <div class="actions"><button id="invPermBasic" class="small" type="button">الأساسي</button><button id="invPermAll" class="small" type="button">تحديد الكل</button><button id="invPermNone" class="small" type="button">إلغاء الكل</button></div>
-          <button id="invMake" class="primary" type="button" style="margin-top:8px">إنشاء رمز الربط بهذه الصلاحيات</button>
+  <p class="sub" style="margin:0 2px">اختر القسم لفتحه. القسم المفتوح يُحفظ للمرة القادمة.</p>
+  <details class="sg" data-g="store">
+    <summary><span class="sgi">🏪</span><span class="sgt"><b>المتجر والفواتير</b><small>هوية الفواتير وباركود شام كاش</small></span></summary>
+    <div class="sgb">
+      <section class="card mgr-only" id="shopCard" aria-label="هوية الفواتير">
+        <div class="head"><h2>🧾 هوية الفواتير</h2></div>
+        <p class="tip">تظهر على كل فاتورة وكشف حساب. تتزامن مع أجهزة العمال.</p>
+        <div class="grid">
+          <label class="full">اسم المحل<input id="shName" autocomplete="off" placeholder="مركز قشور الضاهر"></label>
+          <label>هاتف المحل<input id="shPhone" class="num" inputmode="tel" autocomplete="off"></label>
+          <label>العنوان<input id="shAddr" autocomplete="off"></label>
+          <label class="full">سطر أسفل الفاتورة<input id="shFoot" autocomplete="off" placeholder="مثال: شكراً لتعاملكم معنا"></label>
         </div>
-        <div id="invCodeBox" hidden style="margin-top:8px">
-          <textarea id="invCode" readonly rows="4"></textarea>
-          <p class="tip" id="invNote" style="margin:6px 0"></p>
-          <div class="actions" style="margin-top:0"><button id="invCopy" class="small" type="button">📋 نسخ الرمز</button><button id="invWa" class="small" type="button">💬 إرسال بواتساب</button></div>
+        <div id="shLogoPrev" style="margin:10px 0"></div>
+        <div class="actions"><label class="btnlink" style="cursor:pointer;margin:0">🖼️ رفع الشعار<input id="shLogo" type="file" accept="image/*" hidden></label><button id="shLogoDel" class="danger" type="button">حذف الشعار</button></div>
+      </section>
+      <section class="card mgr-only" aria-label="شام كاش">
+        <div class="head"><h2>📱 باركود شام كاش</h2></div>
+        <p class="tip" style="margin-bottom:10px">ارفع صورة باركود حسابك مرة واحدة (لقطة شاشة من تطبيق شام كاش). يظهر للزبون عند اختيار «شام كاش» في البيع وتسديد الدين.</p>
+        <div id="shamPrev" style="margin-bottom:10px"></div>
+        <label>اسم الحساب / الرقم (اختياري، يظهر تحت الباركود)<input id="shamInfo" autocomplete="off" placeholder="مثال: مركز قشور الضاهر - 0999..."></label>
+        <div class="actions">
+          <label class="btnlink" style="cursor:pointer;margin:0">📷 رفع / تغيير الباركود<input id="shamFile" type="file" accept="image/*" hidden></label>
+          <button id="shamDel" class="danger" type="button">حذف الباركود</button>
         </div>
-        <h3>📱 الأجهزة والصلاحيات</h3>
-        <div id="devList"></div>
-        <p class="tip" style="margin-top:8px">الوارد والمصروفات والأرباح محفوظة بمسار سري لا يصل لأجهزة العمال أبداً. أما صلاحيات الأزرار (تعديل/حذف...) فتُطبَّق داخل البرنامج، وللحماية الكاملة منها يلزم نظام حسابات Firebase.</p>
-      </div>
+      </section>
     </div>
-  </section>
-  <section class="card mgr-only" aria-label="شام كاش">
-    <div class="head"><h2>📱 باركود شام كاش</h2></div>
-    <p class="tip" style="margin-bottom:10px">ارفع صورة باركود حسابك مرة واحدة (لقطة شاشة من تطبيق شام كاش). يظهر للزبون عند اختيار «شام كاش» في البيع وتسديد الدين.</p>
-    <div id="shamPrev" style="margin-bottom:10px"></div>
-    <label>اسم الحساب / الرقم (اختياري، يظهر تحت الباركود)<input id="shamInfo" autocomplete="off" placeholder="مثال: مركز قشور الضاهر - 0999..."></label>
-    <div class="actions">
-      <label class="btnlink" style="cursor:pointer;margin:0">📷 رفع / تغيير الباركود<input id="shamFile" type="file" accept="image/*" hidden></label>
-      <button id="shamDel" class="danger" type="button">حذف الباركود</button>
+  </details>
+  <details class="sg" data-g="notif">
+    <summary><span class="sgi">🔔</span><span class="sgt"><b>الإشعارات والتنبيهات</b><small>الجرس والتنبيهات وخيار ntfy</small></span></summary>
+    <div class="sgb">
+      <section class="card" id="inappCard" aria-label="إشعارات التطبيق">
+        <div class="head"><h2>🔔 إشعارات داخل التطبيق</h2></div>
+        <p class="tip">كل ما يجري في البرنامج (بيع، تسديد، وارد، خصم، تعديل، حذف، جرد، ومن أي جهاز) يظهر في جرس 🔔 أعلى الصفحة، ويصلك تنبيه على جوالك بلا أي تطبيق خارجي أو رابط.</p>
+        <label class="chk"><input id="iaSys" type="checkbox"> تنبيهات على شاشة الجوال (خارج التطبيق)</label>
+        <label class="chk"><input id="iaSound" type="checkbox"> اهتزاز مع التنبيه</label>
+        <div class="actions"><button id="iaTest" class="small" type="button">🔔 تنبيه تجريبي</button><button id="iaOpen" class="small" type="button">📜 فتح سجل الإشعارات</button></div>
+        <p class="tip" id="iaState" style="margin-top:8px"></p>
+        <p class="tip" style="margin-top:6px"><b>بصراحة:</b> التنبيه على شاشة الجوال يصل والبرنامج مفتوح أو شغّال بالخلفية. إن أُغلق البرنامج تماماً (مسحته من التطبيقات الأخيرة) لا يصل تنبيه جديد، لأن هذا يحتاج خادم دفع خارجي. عند فتحه ترى كل ما فاتك في السجل. على آيفون التنبيهات تعمل فقط بعد «إضافة للشاشة الرئيسية» (iOS 16.4 أو أحدث). لإشعار والبرنامج مغلق تماماً استخدم خيار ntfy أدناه (اختياري).</p>
+      </section>
+      <section class="card mgr-only" id="notifCard" aria-label="إشعارات المدير (ntfy، اختياري)">
+        <div class="head"><h2>📡 إشعار والبرنامج مغلق تماماً (ntfy، اختياري)</h2></div>
+        <p class="tip">يصلك إشعار على جوالك حتى والبرنامج مغلق، عندما يبيع العامل مبلغاً كبيراً أو يعطي خصماً أو يحذف أو ينقص مخزون. تُرسل من جوال العامل مباشرة عبر خدمة <b>ntfy</b> المجانية (بلا حساب).</p>
+        <label class="chk"><input id="ntOn" type="checkbox"> تفعيل الإشعارات</label>
+        <div id="ntBox" hidden>
+          <ol class="tip" style="padding-inline-start:20px;line-height:1.9"><li>ثبّت تطبيق <b>ntfy</b> على جوالك (Android / iPhone).</li><li>داخله اضغط + ثم الصق رابط الاشتراك أدناه (أو اكتب اسم الموضوع).</li><li>جرّب «إرسال إشعار تجريبي».</li></ol>
+          <label>رابط الاشتراك (سرّي، لا تشاركه)<input id="ntSub" readonly style="direction:ltr;text-align:left"></label>
+          <div class="actions"><button id="ntCopy" class="small" type="button">📋 نسخ</button><button id="ntTest" class="small" type="button">🔔 إرسال إشعار تجريبي</button></div>
+          <div class="grid" style="margin-top:8px"><label>نبّهني عند بيع بمبلغ ≥ ($)<input id="ntBig" class="num" inputmode="decimal"></label><label>نبّهني عند خصم ≥ ($)<input id="ntDisc" class="num" inputmode="decimal"></label></div>
+          <label class="chk"><input id="ntDel" type="checkbox"> عند أي حذف</label>
+          <label class="chk"><input id="ntEdit" type="checkbox"> عند تعديل فاتورة</label>
+          <label class="chk"><input id="ntLow" type="checkbox"> عند نقص المخزون</label>
+          <label class="chk"><input id="ntNames" type="checkbox"> إظهار اسم الزبون داخل الإشعار (يمر عبر خادم ntfy)</label>
+          <label>خادم الإشعارات (اتركه كما هو، أو خادمك الخاص)<input id="ntServer" style="direction:ltr;text-align:left"></label>
+        </div>
+      </section>
     </div>
-  </section>
-  <section class="card mgr-only" aria-label="الإعدادات والتصدير">
-    <div class="head"><h2>⚙️ التصدير والإعدادات</h2></div>
-    <div class="actions">
-      <button class="primary" style="margin:0" id="export" type="button">تصدير إلى إكسل (ملف)</button>
-      <button id="copy" type="button">نسخ ولصق في إكسل</button>
-      <button id="linkFile" type="button">📁 اختيار ملف إكسل ثابت</button>
+  </details>
+  <details class="sg" data-g="dev">
+    <summary><span class="sgi">📱</span><span class="sgt"><b>الأجهزة والعمال</b><small>ربط جوالات المدير والعمال</small></span></summary>
+    <div class="sgb">
+      <section class="card" id="cloudCard" aria-label="ربط الأجهزة">
+        <div class="head"><h2>☁️ ربط الأجهزة (مدير وعمال)</h2></div>
+        <p class="tip" id="cloudStat" style="margin-bottom:8px"></p>
+        <p class="msg" id="cloudMsg" role="status"></p>
+        <div id="cloudOff">
+          <p class="tip">اربط أكثر من جوال: العامل يسجّل المبيعات بالمحل والمدير يتابع مباشرة من أي مكان. يعمل بدون إنترنت ويزامن لما يرجع النت، وإذا عدّل جهازان نفس الفاتورة بنفس الوقت بيطلعلك تنبيه.</p>
+          <details style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">① خطوات إنشاء مشروع Firebase مجاني (مرة واحدة)</summary>
+            <ol class="tip" style="padding-inline-start:20px;line-height:1.9;margin-top:8px">
+              <li>افتح <b>console.firebase.google.com</b> وسجّل بحساب Google ثم <b>Add project</b> (أي اسم، وعطّل Google Analytics).</li>
+              <li>من ⚙️ <b>Project settings</b> ← <b>Your apps</b> ← أيقونة الويب <b>&lt;/&gt;</b> ← سمّه واضغط Register. انسخ كامل كود <b>firebaseConfig</b>.</li>
+              <li>من <b>Build ← Firestore Database ← Create database</b>، اختر أقرب موقع، ثم <b>Start in production mode</b>.</li>
+              <li>افتح تبويب <b>Rules</b>، احذف كل شيء والصق القواعد التالية، ثم <b>Publish</b>.</li>
+            </ol>
+            <textarea id="fbRules" readonly rows="11" style="min-height:190px"></textarea>
+            <button id="fbRulesCopy" class="small" type="button" style="margin-top:6px">📋 نسخ القواعد</button>
+          </details>
+          <h3>② أنا المدير: إنشاء مساحة جديدة</h3>
+          <label>الصق إعدادات Firebase كما هي<textarea id="fbCfg" placeholder="const firebaseConfig = { apiKey: &quot;...&quot;, authDomain: &quot;...&quot;, projectId: &quot;...&quot;, ... };"></textarea></label>
+          <label style="margin-top:8px">اسم هذا الجهاز<input id="mgrDev" value="جوال المدير" autocomplete="off"></label>
+          <button class="primary" id="cloudCreate" type="button">إنشاء المساحة ورفع بياناتي</button>
+          <h3>③ جهاز عامل (أو مدير إضافي): لصق رمز الربط</h3>
+          <label>رمز الربط (من المدير)<textarea id="joinCode" placeholder="QSH1...."></textarea></label>
+          <label style="margin-top:8px">اسم هذا الجهاز<input id="joinDev" placeholder="مثال: جوال العامل" autocomplete="off"></label>
+          <button class="primary" id="cloudJoin" type="button">ربط هذا الجهاز</button>
+        </div>
+        <div id="cloudOn" hidden>
+          <div class="actions"><button id="cloudNow" type="button">🔄 مزامنة الآن</button><button id="cloudLeave" class="danger" type="button">فصل هذا الجهاز</button></div>
+          <div class="mgr-only" id="cloudMgr">
+            <h3>➕ دعوة جهاز جديد</h3>
+            <div class="actions"><button id="invW" type="button">رمز ربط لجهاز عامل</button><button id="invM" type="button">رمز لمدير إضافي</button></div>
+            <div id="invPermBox" hidden class="dev" style="margin-top:8px">
+              <p class="tip" style="margin-bottom:6px">اختر بنفسك ما يُسمح للعامل به. ما لا تحدده <b>لن يظهر عنده إطلاقاً</b> (تقدر تغيّره لاحقاً من قائمة الأجهزة).</p>
+              <div id="invPermList"></div>
+              <div class="actions"><button id="invPermBasic" class="small" type="button">الأساسي</button><button id="invPermAll" class="small" type="button">تحديد الكل</button><button id="invPermNone" class="small" type="button">إلغاء الكل</button></div>
+              <button id="invMake" class="primary" type="button" style="margin-top:8px">إنشاء رمز الربط بهذه الصلاحيات</button>
+            </div>
+            <div id="invCodeBox" hidden style="margin-top:8px">
+              <textarea id="invCode" readonly rows="4"></textarea>
+              <p class="tip" id="invNote" style="margin:6px 0"></p>
+              <div class="actions" style="margin-top:0"><button id="invCopy" class="small" type="button">📋 نسخ الرمز</button><button id="invWa" class="small" type="button">💬 إرسال بواتساب</button></div>
+            </div>
+            <h3>📱 الأجهزة والصلاحيات</h3>
+            <div id="devList"></div>
+            <p class="tip" style="margin-top:8px">الوارد والمصروفات والأرباح محفوظة بمسار سري لا يصل لأجهزة العمال أبداً. أما صلاحيات الأزرار (تعديل/حذف...) فتُطبَّق داخل البرنامج، وللحماية الكاملة منها يلزم نظام حسابات Firebase.</p>
+          </div>
+        </div>
+      </section>
     </div>
-    <h3>🔄 التحديث التلقائي لملف إكسل (كل ساعة)</h3>
-    <label class="chk"><input id="autoXl" type="checkbox"> تحديث الملف تلقائياً كل ساعة (بدل التصدير اليدوي)</label>
-    <p class="tip debt" id="autoInfo" style="margin-top:6px;color:var(--muted)!important;font-weight:600"></p>
-    <button id="autoNow" type="button" style="margin-top:8px">🔄 تحديث الآن (وتجديد صلاحية الكتابة)</button>
-    <p class="tip" style="margin-top:6px">يعمل والبرنامج مفتوح (المتصفح لا يسمح بالتحديث وهو مغلق). كمبيوتر: اربط ملف إكسل ثابت ويُكتب فيه مباشرة. هاتف: فعّل مزامنة Google Sheets أدناه فتتحدّث كل ساعة وبعد كل عملية.</p>
-    <h3>🗑️ حماية المسح</h3>
-    <label>🗑️ وضع المسح (العمليات والأنواع والمستخدمون)
-      <select id="delMode"><option value="admin">🔒 بكلمة سر المدير فقط</option><option value="free">🔓 بدون كلمة سر</option></select>
-    <label class="chk" style="margin-top:10px"><input id="warnDup" type="checkbox"> تنبيه عند إضافة بيع باسم زبون موجود مسبقاً</label>
-    </label>
-    <p class="tip" style="margin-top:8px">الملف يُفتح مباشرة في إكسل بالعربي. البيانات محفوظة على جهازك.</p>
-  </section>
-
-  <section class="card mgr-only" aria-label="المزامنة">
-    <details>
-      <summary style="cursor:pointer;font-weight:700">☁️ ملف إكسل واحد يتحدّث من الهاتف والآيفون (Google Sheets)</summary>
-      <p class="tip" style="margin:10px 0">الإعداد مرة واحدة، والأفضل من الكمبيوتر (محرر Apps Script غير مريح على الهاتف). بعدها يعمل كل شيء من الهاتف تلقائياً.</p>
-      <ol class="tip" style="padding-inline-start:22px;line-height:1.9;margin:0 0 10px">
-        <li>اضغط «نسخ كود السكربت» (يُولَّد مفتاح سري داخله تلقائياً).</li>
-        <li>افتح ملف Google Sheets جديداً (الزر أدناه)، ثم من القائمة: Extensions ← Apps Script.</li>
-        <li>احذف الكود الموجود، والصق الكود، ثم اضغط حفظ.</li>
-        <li>اضغط Deploy ← New deployment ← النوع Web app. اجعل Execute as: Me و Who has access: Anyone، ثم Deploy ووافق على الصلاحيات.</li>
-        <li>انسخ رابط Web app والصقه في الخانة أدناه، ثم اضغط «مزامنة الآن».</li>
-      </ol>
-      <div class="actions" style="margin:0 0 10px">
-        <button id="copyScript" type="button">1) نسخ كود السكربت</button>
-        <a class="btnlink" href="https://sheets.new" target="_blank" rel="noopener">2) فتح Google Sheets جديد</a>
-      </div>
-      <div class="grid">
-        <label class="full">رابط Web app<input id="syncUrl" class="num" placeholder="https://script.google.com/macros/s/..." autocomplete="off"></label>
-        <label class="full">المفتاح السري (يُولَّد تلقائياً عند نسخ الكود)<input id="syncKey" class="num" autocomplete="off"></label>
-        <label class="full" style="flex-direction:row;align-items:center;gap:8px"><input id="syncAuto" type="checkbox" style="width:auto"> مزامنة تلقائية بعد كل إضافة أو تعديل</label>
-      </div>
-      <div class="actions" style="margin-top:8px">
-        <button class="primary" id="syncNow" type="button" style="margin:0">مزامنة الآن</button>
-        <button id="shareXlsx" type="button">📤 مشاركة ملف إكسل (حفظ في الملفات)</button>
-      </div>
-      <p class="msg" id="syncMsg" role="status"></p>
-    </details>
-  </section>
+  </details>
+  <details class="sg" data-g="data">
+    <summary><span class="sgi">💾</span><span class="sgt"><b>النسخ والتصدير</b><small>نسخ احتياطي، إكسل، المزامنة، حماية المسح</small></span></summary>
+    <div class="sgb">
+      <section class="card mgr-only" id="bkCard" aria-label="النسخ الاحتياطي">
+        <div class="head"><h2>💾 النسخ الاحتياطي والاسترجاع</h2></div>
+        <p class="tip">إذا حُذف البرنامج أو تغيّر الجهاز، تسترجع بياناتك (المبيعات، الزبائن، الوارد، الإعدادات، الحسابات) من نسختك الاحتياطية بعد التفعيل.</p>
+        <div class="actions"><button id="bkFileOut" type="button">⬇️ تنزيل نسخة احتياطية (ملف مشفّر)</button><label class="btnlink" style="cursor:pointer;margin:0">⬆️ استرجاع من ملف<input id="bkFileIn" type="file" hidden></label></div>
+        <div id="bkCloud">
+          <h3>☁️ نسخ احتياطي تلقائي للسحابة</h3>
+          <p class="tip">تُرفع بياناتك <b>مشفّرة بالكامل</b> (AES-256) برمز الاسترجاع الذي تختاره أنت. لا يعرفه المطوّر ولا Firebase، وإذا نسيته لا يمكن استرجاع النسخة.</p>
+          <label>رمز الاسترجاع (6 أحرف على الأقل)<input id="bkPass" type="password" autocomplete="off"></label>
+          <label class="chk"><input id="bkOn" type="checkbox"> تفعيل النسخ التلقائي (بعد كل تغيير، حين يتوفر إنترنت)</label>
+          <p class="tip" id="bkInfo" style="margin-top:6px"></p>
+          <div class="actions"><button id="bkNow" type="button">☁️ نسخ الآن</button><button id="bkRestoreCloud" type="button">⬇️ استرجاع من السحابة</button></div>
+        </div>
+        <p class="msg" id="bkMsg" role="status"></p>
+      </section>
+      <section class="card mgr-only" aria-label="الإعدادات والتصدير">
+        <div class="head"><h2>⚙️ التصدير والإعدادات</h2></div>
+        <div class="actions">
+          <button class="primary" style="margin:0" id="export" type="button">تصدير إلى إكسل (ملف)</button>
+          <button id="copy" type="button">نسخ ولصق في إكسل</button>
+          <button id="linkFile" type="button">📁 اختيار ملف إكسل ثابت</button>
+        </div>
+        <h3>🔄 التحديث التلقائي لملف إكسل (كل ساعة)</h3>
+        <label class="chk"><input id="autoXl" type="checkbox"> تحديث الملف تلقائياً كل ساعة (بدل التصدير اليدوي)</label>
+        <p class="tip debt" id="autoInfo" style="margin-top:6px;color:var(--muted)!important;font-weight:600"></p>
+        <button id="autoNow" type="button" style="margin-top:8px">🔄 تحديث الآن (وتجديد صلاحية الكتابة)</button>
+        <p class="tip" style="margin-top:6px">يعمل والبرنامج مفتوح (المتصفح لا يسمح بالتحديث وهو مغلق). كمبيوتر: اربط ملف إكسل ثابت ويُكتب فيه مباشرة. هاتف: فعّل مزامنة Google Sheets أدناه فتتحدّث كل ساعة وبعد كل عملية.</p>
+        <h3>🗑️ حماية المسح</h3>
+        <label>🗑️ وضع المسح (العمليات والأنواع والمستخدمون)
+          <select id="delMode"><option value="admin">🔒 بكلمة سر المدير فقط</option><option value="free">🔓 بدون كلمة سر</option></select>
+        <label class="chk" style="margin-top:10px"><input id="warnDup" type="checkbox"> تنبيه عند إضافة بيع باسم زبون موجود مسبقاً</label>
+        </label>
+        <p class="tip" style="margin-top:8px">الملف يُفتح مباشرة في إكسل بالعربي. البيانات محفوظة على جهازك.</p>
+      </section>
+      <section class="card mgr-only" aria-label="المزامنة">
+        <details>
+          <summary style="cursor:pointer;font-weight:700">☁️ ملف إكسل واحد يتحدّث من الهاتف والآيفون (Google Sheets)</summary>
+          <p class="tip" style="margin:10px 0">الإعداد مرة واحدة، والأفضل من الكمبيوتر (محرر Apps Script غير مريح على الهاتف). بعدها يعمل كل شيء من الهاتف تلقائياً.</p>
+          <ol class="tip" style="padding-inline-start:22px;line-height:1.9;margin:0 0 10px">
+            <li>اضغط «نسخ كود السكربت» (يُولَّد مفتاح سري داخله تلقائياً).</li>
+            <li>افتح ملف Google Sheets جديداً (الزر أدناه)، ثم من القائمة: Extensions ← Apps Script.</li>
+            <li>احذف الكود الموجود، والصق الكود، ثم اضغط حفظ.</li>
+            <li>اضغط Deploy ← New deployment ← النوع Web app. اجعل Execute as: Me و Who has access: Anyone، ثم Deploy ووافق على الصلاحيات.</li>
+            <li>انسخ رابط Web app والصقه في الخانة أدناه، ثم اضغط «مزامنة الآن».</li>
+          </ol>
+          <div class="actions" style="margin:0 0 10px">
+            <button id="copyScript" type="button">1) نسخ كود السكربت</button>
+            <a class="btnlink" href="https://sheets.new" target="_blank" rel="noopener">2) فتح Google Sheets جديد</a>
+          </div>
+          <div class="grid">
+            <label class="full">رابط Web app<input id="syncUrl" class="num" placeholder="https://script.google.com/macros/s/..." autocomplete="off"></label>
+            <label class="full">المفتاح السري (يُولَّد تلقائياً عند نسخ الكود)<input id="syncKey" class="num" autocomplete="off"></label>
+            <label class="full" style="flex-direction:row;align-items:center;gap:8px"><input id="syncAuto" type="checkbox" style="width:auto"> مزامنة تلقائية بعد كل إضافة أو تعديل</label>
+          </div>
+          <div class="actions" style="margin-top:8px">
+            <button class="primary" id="syncNow" type="button" style="margin:0">مزامنة الآن</button>
+            <button id="shareXlsx" type="button">📤 مشاركة ملف إكسل (حفظ في الملفات)</button>
+          </div>
+          <p class="msg" id="syncMsg" role="status"></p>
+        </details>
+      </section>
+    </div>
+  </details>
+  <details class="sg" data-g="logs">
+    <summary><span class="sgi">🗂️</span><span class="sgt"><b>السجلات والمحذوفات</b><small>سجل العمليات وسلة المحذوفات</small></span></summary>
+    <div class="sgb">
+      <section class="card mgr-only" id="auditCard" aria-label="سجل العمليات">
+        <div class="head"><h2>📜 سجل العمليات</h2>
+          <select id="auditFilter" style="width:auto"><option value="">الكل</option><option value="warn">التنبيهات فقط</option><option value="خصم">الخصومات</option><option value="تعديل">التعديلات</option><option value="حذف">الحذف</option><option value="استرجاع">الاسترجاع</option></select></div>
+        <div id="auditList"></div>
+      </section>
+      <section class="card mgr-only" id="trashCard" aria-label="سلة المحذوفات">
+        <div class="head"><h2>🗑️ سلة المحذوفات <span id="trashCount" class="sub"></span></h2><button id="trashEmpty" class="small danger" type="button">إفراغ</button></div>
+        <div id="trashList"></div>
+      </section>
+    </div>
+  </details>
+  <details class="sg" data-g="lic">
+    <summary><span class="sgi">🔑</span><span class="sgt"><b>الترخيص</b><small>ميزات خاصة بالزبون</small></span></summary>
+    <div class="sgb">
+      <section class="card mgr-only" id="licCard" aria-label="الترخيص">
+        <div class="head"><h2>🔑 ميزات خاصة بالزبون (اختياري)</h2></div>
+        <div id="licInfo" class="tip" style="line-height:1.9"></div>
+        <label style="margin-top:8px">كود الميزات الخاصة (يعطيك إياه المطوّر؛ البرنامج يعمل بدونه)<textarea id="licNew" rows="3" placeholder="L2...."></textarea></label>
+        <button id="licUpd" type="button" class="small" style="margin-top:6px">تطبيق الكود</button>
+        <p class="msg" id="licMsg" role="status"></p>
+      </section>
+    </div>
+  </details>
   </div>
 
   <div class="footer-info">
@@ -2829,6 +2883,7 @@ function createSync(env){
     if (cloudOn()) cloudStart(false, false).catch(function(e){ cloudStatus(String(e && e.message || e)); });
   }
   function onRemote(info){
+    try { feedFromRemote(info); } catch (e) {}
     if (info.c === "cfg") renderTypes();
     render(); if ($("buyMain") && !$("buyMain").hidden) renderBuy();
     if (Date.now() - cloudStartedAt > 5000 && info.added && info.added.length && info.c === "audit" && isMgr()) {
@@ -3675,6 +3730,130 @@ function createSync(env){
   TABS.forEach(function(k){ $("tb-" + k).addEventListener("click", function(){ showTab(k); }); });
   var tabSaved = "sales"; try { tabSaved = localStorage.getItem("qushoor-tab") || "sales"; } catch (e) {}
   showTab(tabSaved);
+
+  /* ---------- أقسام الإعدادات: حفظ المفتوح، وفتح القسم عند الحاجة ---------- */
+  (function(){
+    var K = "qushoor-sg"; var open = {}; try { open = JSON.parse(localStorage.getItem(K) || "{}") || {}; } catch (e) {}
+    var list = document.querySelectorAll("#tab-settings details.sg");
+    Array.prototype.forEach.call(list, function(d){
+      var g = d.getAttribute("data-g"); if (open[g] === undefined ? g === "store" : open[g]) d.open = true;
+      d.addEventListener("toggle", function(){ open[g] = d.open; try { localStorage.setItem(K, JSON.stringify(open)); } catch (e) {} });
+    });
+    document.addEventListener("focusin", function(e){ var d = e.target && e.target.closest && e.target.closest("details.sg"); if (d && !d.open) d.open = true; });
+  })();
+
+  /* ---------- مركز الإشعارات داخل التطبيق (بدون خادم خارجي) ---------- */
+  var FEEDK = "qushoor-feed", FEEDS = "qushoor-feed-set";
+  var feed = { items: [], unread: 0 }, fset = { sys: false, vib: true };
+  try { var f0 = JSON.parse(localStorage.getItem(FEEDK) || "null"); if (f0 && Array.isArray(f0.items)) feed = f0; } catch (e) {}
+  try { var f1 = JSON.parse(localStorage.getItem(FEEDS) || "null"); if (f1) fset = Object.assign(fset, f1); } catch (e) {}
+  function feedSave(){ try { localStorage.setItem(FEEDK, JSON.stringify(feed)); localStorage.setItem(FEEDS, JSON.stringify(fset)); } catch (e) {} }
+  function hhmm(d){ d = d || new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function bellRender(){
+    var b = $("bellBadge"); if (!b) return;
+    b.hidden = !feed.unread; b.textContent = feed.unread > 99 ? "99+" : String(feed.unread);
+    try { if (navigator.setAppBadge) { if (feed.unread) navigator.setAppBadge(feed.unread); else navigator.clearAppBadge(); } } catch (e) {}
+  }
+  function sysNotify(title, body, tag){
+    if (!fset.sys || !("Notification" in window) || Notification.permission !== "granted") return;
+    if (!document.hidden) return;
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function(reg){
+        reg.showNotification(title, { body: body, tag: tag || "qs", dir: "rtl", lang: "ar", icon: "./icons/icon-192.png", badge: "./icons/favicon-32.png", renotify: true });
+      }).catch(function(){ try { new Notification(title, { body: body }); } catch (e) {} });
+      else new Notification(title, { body: body });
+    } catch (e) {}
+    if (fset.vib) { try { if (navigator.vibrate) navigator.vibrate([150, 80, 150]); } catch (e) {} }
+  }
+  var feedKeys = {}; feed.items.forEach(function(i){ if (i.k) feedKeys[i.k] = 1; });
+  function feedAdd(ic, title, msg, o){
+    o = o || {};
+    if (o.k) { if (feedKeys[o.k]) return; feedKeys[o.k] = 1; }
+    feed.items.unshift({ t: Date.now(), ic: ic, ti: title, m: msg, sev: o.sev || "", k: o.k || "" });
+    if (feed.items.length > 200) feed.items.length = 200;
+    feed.unread++; feedSave(); bellRender(); if (!$("feedDlg")) { /* لا لوحة مفتوحة */ } else feedDraw();
+    if (!document.hidden) { say(ic + " " + title + (msg ? ": " + msg : "")); if (o.sev && fset.vib) { try { if (navigator.vibrate) navigator.vibrate([150, 80, 150]); } catch (e) {} } }
+    sysNotify(ic + " " + title, msg, o.k || "");
+  }
+  function feedDraw(){
+    var box = $("feedList"); if (!box) return; box.innerHTML = "";
+    if (!feed.items.length) { var p = document.createElement("p"); p.className = "tip"; p.textContent = "لا توجد إشعارات بعد. ستظهر هنا عمليات البيع والتسديد والتعديل من كل الأجهزة."; box.appendChild(p); return; }
+    var frag = document.createDocumentFragment();
+    feed.items.slice(0, 100).forEach(function(it){
+      var d = document.createElement("div"); d.className = "au" + (it.sev ? " warn" : "");
+      var dt0 = new Date(it.t), dd = dt0.getFullYear() + "-" + String(dt0.getMonth() + 1).padStart(2, "0") + "-" + String(dt0.getDate()).padStart(2, "0");
+      d.textContent = it.ic + " " + it.ti + (it.m ? " — " + it.m : "") + "  ·  " + (dd === today() ? "" : dd + " ") + hhmm(dt0);
+      frag.appendChild(d);
+    });
+    box.appendChild(frag);
+  }
+  function feedOpen(){
+    if ($("feedDlg")) return;
+    var dlg = document.createElement("div"); dlg.className = "dlg"; dlg.id = "feedDlg";
+    var bx = document.createElement("div"); bx.className = "dlgbox"; bx.style.maxHeight = "85vh"; bx.style.maxWidth = "520px";
+    var h = document.createElement("h2"); h.textContent = "🔔 الإشعارات";
+    var lst = document.createElement("div"); lst.id = "feedList"; lst.style.cssText = "overflow:auto;max-height:55vh";
+    var ac = document.createElement("div"); ac.className = "actions";
+    var clr = document.createElement("button"); clr.type = "button"; clr.className = "small danger"; clr.textContent = "مسح السجل";
+    var cl = document.createElement("button"); cl.type = "button"; cl.className = "small"; cl.textContent = "إغلاق";
+    function close(){ if (dlg.parentNode) dlg.parentNode.removeChild(dlg); document.removeEventListener("keydown", esc2); }
+    function esc2(e){ if (e.key === "Escape") close(); }
+    clr.addEventListener("click", function(){ if (!confirm("مسح كل سجل الإشعارات؟")) return; feed.items = []; feed.unread = 0; feedKeys = {}; feedSave(); bellRender(); feedDraw(); });
+    cl.addEventListener("click", close); dlg.addEventListener("click", function(e){ if (e.target === dlg) close(); }); document.addEventListener("keydown", esc2);
+    ac.appendChild(clr); ac.appendChild(cl); bx.appendChild(h); bx.appendChild(lst); bx.appendChild(ac); dlg.appendChild(bx); document.body.appendChild(dlg);
+    feedDraw(); feed.unread = 0; feedSave(); bellRender(); cl.focus();
+  }
+  $("bellBtn").addEventListener("click", feedOpen);
+  $("iaOpen").addEventListener("click", feedOpen);
+  function iaUi(){
+    $("iaSys").checked = !!fset.sys; $("iaSound").checked = !!fset.vib;
+    var st = "";
+    if (!("Notification" in window)) st = "هذا المتصفح لا يدعم تنبيهات الشاشة. السجل داخل التطبيق يعمل. على آيفون: أضف البرنامج للشاشة الرئيسية ثم افتحه من هناك.";
+    else if (Notification.permission === "denied") st = "التنبيهات محجوبة من إعدادات الجوال أو المتصفح. فعّلها من إعدادات الموقع/التطبيق ثم أعد المحاولة.";
+    else if (Notification.permission === "granted" && fset.sys) st = "✅ تنبيهات الشاشة مفعّلة.";
+    else st = "تنبيهات الشاشة غير مفعّلة.";
+    $("iaState").textContent = st;
+  }
+  $("iaSys").addEventListener("change", async function(){
+    if (this.checked) {
+      if (!("Notification" in window)) { this.checked = false; fset.sys = false; say("هذا المتصفح لا يدعم التنبيهات."); }
+      else {
+        var perm = Notification.permission; if (perm === "default") { try { perm = await Notification.requestPermission(); } catch (e) { perm = "denied"; } }
+        fset.sys = perm === "granted"; if (!fset.sys) { this.checked = false; say("لم يُسمح بالتنبيهات."); }
+      }
+    } else fset.sys = false;
+    feedSave(); iaUi();
+  });
+  $("iaSound").addEventListener("change", function(){ fset.vib = this.checked; feedSave(); });
+  $("iaTest").addEventListener("click", function(){
+    feedAdd("✅", "تنبيه تجريبي", "إذا وصلك هذا فالإشعارات تعمل", {});
+    if (fset.sys) say("اخرج من التطبيق بسرعة لترى تنبيه الشاشة (يظهر فقط عندما يكون التطبيق بالخلفية). ");
+  });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) bellRender(); });
+  bellRender(); iaUi();
+  var feedBoot = { t0: Date.now(), n: { sales: 0, payments: 0, purchases: 0, audit: 0 } };
+  var feedWasInit = false; try { feedWasInit = localStorage.getItem("qushoor-feed-init") === "1"; localStorage.setItem("qushoor-feed-init", "1"); } catch (e) {}
+  function feedFromRemote(info){
+    if (!info || !info.c) return;
+    var startup = Date.now() - cloudStartedAt <= 5000;
+    if (startup) { if (feedBoot.n[info.c] !== undefined) feedBoot.n[info.c] += (info.added || []).length; clearTimeout(feedBoot.tm); feedBoot.tm = setTimeout(feedSummary, 6000); return; }
+    var add = info.added || [];
+    add.slice(0, 6).forEach(function(a){
+      var r0 = a.rec || {}, who = a.by || "جهاز", k = info.c + ":" + (r0.id || "");
+      if (info.c === "sales") feedAdd("🛒", "بيع جديد", who + " · «" + (r0.customer || "") + "» · " + (r0.type || "") + " · " + fmt(r0.tons || 0, 3) + " طن · " + fmt(r0.amount || 0) + " $" + (r0.payType === "دين" ? " (دين)" : ""), { k: k });
+      else if (info.c === "payments") feedAdd("💵", "تسديد دين", who + " · «" + (r0.customer || "") + "» · " + fmt(r0.amount || 0) + " $", { k: k });
+      else if (info.c === "purchases") feedAdd("📦", "وارد جديد", who + " · " + (r0.type || "") + " · " + fmt(r0.tons || 0, 3) + " طن", { k: k });
+      else if (info.c === "audit") feedAdd(r0.sev ? "⚠️" : "📝", (r0.act || "نشاط"), (r0.by || who) + " · " + (r0.label || "") + (r0.detail ? " (" + r0.detail + ")" : ""), { k: k, sev: r0.sev });
+    });
+    if (add.length > 6) feedAdd("📥", "عمليات إضافية", "+" + (add.length - 6) + " عملية جديدة في " + ({ sales: "المبيعات", payments: "التسديدات", purchases: "الوارد", audit: "السجل" }[info.c] || info.c), {});
+    (info.updated || []).slice(0, 3).forEach(function(a){ if (info.c === "sales") feedAdd("✏️", "عُدّلت فاتورة", (a.by || "جهاز") + " · «" + ((a.rec || {}).customer || "") + "»", { sev: "" }); });
+  }
+  function feedSummary(){
+    var n = feedBoot.n, parts = [];
+    if (n.sales) parts.push(n.sales + " بيع"); if (n.payments) parts.push(n.payments + " تسديد"); if (n.purchases) parts.push(n.purchases + " وارد"); if (n.audit) parts.push(n.audit + " نشاط");
+    if (parts.length && feedWasInit) feedAdd("📥", "ما فاتك أثناء غيابك", parts.join("، "), {});
+    feedBoot.n = { sales: 0, payments: 0, purchases: 0, audit: 0 };
+  }
 
   /* ---------- ميزان الأكياس (مؤقت، يعمل بدون قاعدة بيانات) ---------- */
   (function(){

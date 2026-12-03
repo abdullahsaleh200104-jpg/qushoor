@@ -1,5 +1,5 @@
 /* مركز قشور الضاهر - Service Worker (يعمل بدون إنترنت) */
-var CACHE = "qushoor-v22";
+var CACHE = "qushoor-v24";
 var LOCAL = ["./", "./index.html", "./manifest.json",
   "./icons/icon-180.png", "./icons/apple-touch-icon-180.png", "./icons/apple-touch-icon-167.png", "./icons/apple-touch-icon-152.png", "./icons/apple-touch-icon-120.png", "./icons/favicon-32.png", "./apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png",
   "./keys.js", "./lib/xlsx.full.min.js", "./lib/jspdf.umd.min.js"];
@@ -63,4 +63,18 @@ self.addEventListener("fetch", function(e){
       });
     })
   );
+});
+
+/* نقر التنبيه يفتح التطبيق */
+self.addEventListener("notificationclick", function(e){
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function(list){
+    for (var i = 0; i < list.length; i++) { if ("focus" in list[i]) return list[i].focus(); }
+    return self.clients.openWindow("./index.html");
+  }));
+});
+/* جاهز لخادم دفع مستقبلاً (غير مفعّل بدون خادم) */
+self.addEventListener("push", function(e){
+  var d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: "قشور الضاهر", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "قشور الضاهر", { body: d.body || "", dir: "rtl", lang: "ar", icon: "./icons/icon-192.png", badge: "./icons/favicon-32.png" }));
 });
