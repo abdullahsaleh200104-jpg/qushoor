@@ -1,7 +1,7 @@
 /* مركز قشور الضاهر - Service Worker (يعمل بدون إنترنت) */
-var CACHE = "qushoor-v20";
+var CACHE = "qushoor-v21";
 var LOCAL = ["./", "./index.html", "./manifest.json",
-  "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png",
+  "./icons/icon-180.png", "./icons/apple-touch-icon-180.png", "./icons/apple-touch-icon-167.png", "./icons/apple-touch-icon-152.png", "./icons/apple-touch-icon-120.png", "./icons/favicon-32.png", "./apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png",
   "./keys.js", "./lib/xlsx.full.min.js", "./lib/jspdf.umd.min.js"];
 var CDN = ["https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
